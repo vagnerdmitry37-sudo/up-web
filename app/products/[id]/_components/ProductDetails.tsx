@@ -22,6 +22,7 @@ export type ProductTypeDetailsProps = {
 
 type ProductDetailsProps = ProductTypeDetailsProps & {
   planTitle?: string;
+  descriptionTitle?: string;
   meetingPointsTitle?: string;
   children?: ReactNode;
 };
@@ -30,6 +31,7 @@ export const ProductDetails = ({
   product,
   typeLabel,
   planTitle = "Plan",
+  descriptionTitle = "Description",
   meetingPointsTitle = "Meeting points",
   children,
 }: ProductDetailsProps) => {
@@ -55,10 +57,16 @@ export const ProductDetails = ({
       />
 
       <div className="flex max-w-3xl flex-col gap-8">
-        <ProductTextSection title="Description" html={translate(product.description)} />
         <ProductPlan title={planTitle} steps={product.planSteps} />
+        <ProductTextSection
+          title={descriptionTitle}
+          html={translate(product.description)}
+        />
         {children}
-        <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
+        <ProductMeetingPoints
+          title={meetingPointsTitle}
+          meetingPoints={product.meetingPoints}
+        />
       </div>
     </article>
   );

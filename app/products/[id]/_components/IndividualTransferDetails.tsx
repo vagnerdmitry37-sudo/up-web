@@ -6,6 +6,7 @@ export const IndividualTransferDetails = ({ product, typeLabel }: ProductTypeDet
       product={product}
       typeLabel={typeLabel}
       planTitle="How your transfer works"
+      descriptionTitle="About this transfer"
       meetingPointsTitle="Meeting point"
     />
   );
