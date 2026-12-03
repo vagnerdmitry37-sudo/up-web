@@ -5,7 +5,14 @@ description: Mobile-first UI rules for this Next.js app. The site must work perf
 
 This app is **mobile first**. Most users are on phones. Design and build for a ~360px-wide phone screen first, then enhance for tablets and desktops. A change isn't done until it works well at every width in the "Check every width" table in section 6.
 
-Styling uses **Tailwind CSS v4** with shadcn/ui theme tokens (`bg-background`, `text-muted-foreground`, `bg-card`, …) defined in `app/globals.css`. Use the tokens instead of raw colors, so dark mode keeps working.
+Styling uses **Tailwind CSS v4** with the shadcn/ui theme defined in `app/globals.css`.
+
+**Colors: shadcn's theme tokens are the palette.** There is no separate palette of our own.
+
+- Use only the semantic tokens as Tailwind classes: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `bg-primary text-primary-foreground`, `bg-secondary`, `bg-accent`, `text-destructive`, `border-border`, `ring-ring`. An opacity modifier on a token is fine (`hover:bg-primary/90`). Each token has a light and a dark value, so dark mode keeps working.
+- Never use raw Tailwind palette colors (`bg-blue-500`, `text-gray-600`) or hex/rgb/oklch values in components.
+- Theme values live only in `app/globals.css`. To change the look (for example a brand color, picked with https://ui.shadcn.com/themes), change the token's value there, light and dark together (`--primary`, `--primary-foreground`, `--ring`). Every shadcn component follows.
+- Add a new token only for a meaning shadcn has no role for (for example `success` or `warning` for a booking status), the shadcn way: a `--x` / `--x-foreground` pair in `:root` and in the dark block, plus `--color-x` in `@theme inline`.
 
 **Use shadcn/ui components first** (https://ui.shadcn.com/docs/components). Write custom markup only when no shadcn component fits. The full rule is section 1 of the `nextjs-developer` skill.
 
