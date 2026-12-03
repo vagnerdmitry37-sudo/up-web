@@ -41,12 +41,13 @@ export const ProductDetails = ({
         <div className={summaryColumnClassName}>
           <Badge variant="secondary">{typeLabel}</Badge>
           <PageTitle>{name}</PageTitle>
-          <RouteStops product={product} />
         </div>
         <div className={galleryColumnClassName}>
           <ProductGallery images={product.images} productName={name} />
         </div>
       </div>
+
+      <RouteStops product={product} />
 
       <ProductInclusions
         included={translate(product.included)}
@@ -55,7 +56,7 @@ export const ProductDetails = ({
 
       <div className="flex max-w-3xl flex-col gap-8">
         <ProductTextSection title="Description" html={translate(product.description)} />
-        <ProductPlan title={planTitle} html={translate(product.plan)} />
+        <ProductPlan title={planTitle} steps={product.planSteps} />
         {children}
         <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
       </div>

@@ -1,17 +1,39 @@
-import { toTitledPoints } from "@/lib/rich-text";
-import { ProductTextSection } from "./ProductTextSection";
-import { StepList } from "./StepList";
+import { SectionTitle } from "@/components/Typography";
+import { ItemGroup } from "@/components/ui/item";
+import type { ProductPlanStep } from "@/lib/api/models";
+import { translate } from "@/lib/translations";
+import { TitledItem } from "./TitledItem";
+import { planStepIcon } from "./planStepIcons";
 
 type ProductPlanProps = {
   title: string;
-  html: string | undefined;
+  steps: ProductPlanStep[];
 };
 
-export const ProductPlan = ({ title, html }: ProductPlanProps) => {
-  const points = toTitledPoints(html);
-  const isWrittenAsSteps = points.some((point) => point.description);
+export const ProductPlan = ({ title, steps }: ProductPlanProps) => {
+  const shownSteps = steps.flatMap((step) => {
+    const stepTitle = translate(step.title);
+    return stepTitle ? [{ ...step, stepTitle }] : [];
+  });
+  if (shownSteps.length === 0) return null;
 
-  if (!isWrittenAsSteps) return <ProductTextSection title={title} html={html} />;
-
-  return <StepList title={title} points={points} />;
+  return (
+    <section className="flex flex-col gap-3">
+      <SectionTitle>{title}</SectionTitle>
+      <ItemGroup>
+        {shownSteps.map((step) => {
+          const StepIcon = planStepIcon(step.icon);
+          return (
+            <TitledItem
+              key={step.id}
+              media={<StepIcon aria-hidden="true" />}
+              mediaClassName="text-primary"
+              title={step.stepTitle}
+              description={translate(step.description)}
+            />
+          );
+        })}
+      </ItemGroup>
+    </section>
+  );
 };

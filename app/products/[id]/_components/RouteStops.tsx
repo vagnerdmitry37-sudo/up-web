@@ -26,7 +26,7 @@ export const RouteStops = ({ product }: RouteStopsProps) => {
   if (stops.length === 0) return null;
 
   return (
-    <ItemGroup aria-label="Route">
+    <ItemGroup aria-label="Route" className="flex-col md:flex-row">
       {stops.map((stop, index) => {
         const StopIcon = index === 0 ? CircleDotIcon : MapPinIcon;
         return (
