@@ -6,6 +6,7 @@ import { PageTitle } from "@/components/Typography";
 import { ProductGallery } from "./ProductGallery";
 import { ProductInclusions } from "./ProductInclusions";
 import { ProductMeetingPoints } from "./ProductMeetingPoints";
+import { ProductPlan } from "./ProductPlan";
 import { ProductTextSection } from "./ProductTextSection";
 import { RouteStops } from "./RouteStops";
 import {
@@ -54,7 +55,7 @@ export const ProductDetails = ({
 
       <div className="flex max-w-3xl flex-col gap-8">
         <ProductTextSection title="Description" html={translate(product.description)} />
-        <ProductTextSection title={planTitle} html={translate(product.plan)} />
+        <ProductPlan title={planTitle} html={translate(product.plan)} />
         {children}
         <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
       </div>

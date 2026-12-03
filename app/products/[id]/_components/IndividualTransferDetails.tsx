@@ -5,7 +5,7 @@ export const IndividualTransferDetails = ({ product, typeLabel }: ProductTypeDet
     <ProductDetails
       product={product}
       typeLabel={typeLabel}
-      planTitle="Route"
+      planTitle="How your transfer works"
       meetingPointsTitle="Meeting point"
     />
   );

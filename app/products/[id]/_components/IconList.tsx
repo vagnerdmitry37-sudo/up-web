@@ -1,15 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { SectionTitle } from "@/components/Typography";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
+import { ItemGroup } from "@/components/ui/item";
 import type { TitledPoint } from "@/lib/rich-text";
-import { cn } from "@/lib/utils";
+import { TitledItem } from "./TitledItem";
 
 type IconListProps = {
   title: string;
@@ -26,17 +19,13 @@ export const IconList = ({ title, icon: Icon, iconClassName, points }: IconListP
       <SectionTitle>{title}</SectionTitle>
       <ItemGroup>
         {points.map((point, index) => (
-          <Item key={index} role="listitem" size="sm" className="px-0">
-            <ItemMedia variant="icon" className={cn("self-start", iconClassName)}>
-              <Icon aria-hidden="true" />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle className="line-clamp-none">{point.title}</ItemTitle>
-              {point.description && (
-                <ItemDescription className="line-clamp-none">{point.description}</ItemDescription>
-              )}
-            </ItemContent>
-          </Item>
+          <TitledItem
+            key={index}
+            media={<Icon aria-hidden="true" />}
+            mediaClassName={iconClassName}
+            title={point.title}
+            description={point.description}
+          />
         ))}
       </ItemGroup>
     </section>

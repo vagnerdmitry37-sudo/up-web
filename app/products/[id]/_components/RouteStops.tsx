@@ -1,14 +1,8 @@
 import { CircleDotIcon, MapPinIcon } from "lucide-react";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
+import { ItemGroup } from "@/components/ui/item";
 import type { ProductDetails } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
+import { TitledItem } from "./TitledItem";
 
 type RouteStop = {
   label: string;
@@ -36,15 +30,13 @@ export const RouteStops = ({ product }: RouteStopsProps) => {
       {stops.map((stop, index) => {
         const StopIcon = index === 0 ? CircleDotIcon : MapPinIcon;
         return (
-          <Item key={index} role="listitem" size="sm" className="px-0">
-            <ItemMedia variant="icon" className="self-start text-primary">
-              <StopIcon aria-hidden="true" />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle className="line-clamp-none">{stop.label}</ItemTitle>
-              <ItemDescription className="line-clamp-none">{stop.place}</ItemDescription>
-            </ItemContent>
-          </Item>
+          <TitledItem
+            key={index}
+            media={<StopIcon aria-hidden="true" />}
+            mediaClassName="text-primary"
+            title={stop.label}
+            description={stop.place}
+          />
         );
       })}
     </ItemGroup>
