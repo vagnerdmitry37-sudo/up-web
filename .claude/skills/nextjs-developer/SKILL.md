@@ -25,7 +25,20 @@ The docs that match the installed version ship in `node_modules/next/dist/docs/`
 
 For details, see `02-guides/` and `03-api-reference/` in the same folder. If `node_modules` is missing, use https://nextjs.org/docs/app. Pay attention to deprecation notices. For example, `middleware.ts` is now `proxy.ts`.
 
-## 1. Folder structure
+## 1. shadcn/ui first: the most important UI rule
+
+Build the UI from shadcn/ui components (https://ui.shadcn.com/docs/components, Base UI flavour, style `base-nova` in `components.json`) as much as possible. Write a custom component **only when it is really necessary**, meaning no shadcn component or composition of shadcn components can do the job.
+
+Before writing any markup:
+
+1. Look for a fitting component in the catalogue: https://ui.shadcn.com/docs/components/base (for example badge, button, card, carousel, separator, skeleton, item, dialog, sheet, tabs, accordion, pagination, breadcrumb, empty, alert).
+2. If it isn't in `components/ui/` yet, add it with `npx shadcn@latest add <name>`. Never hand-write a primitive that shadcn ships. The CLI may skip runtime dependencies (`@base-ui/react`, `class-variance-authority`), so check that `npm run build` passes after adding one.
+3. Use it as documented, through its own props and parts (`variant`, `size`, `CardHeader`, `ItemMedia`…), not by restyling it. Use `className` only for layout and position, such as placing a `Badge` over an image.
+4. Prefer composing several shadcn components over one custom component.
+
+Only when nothing fits, build custom markup, and keep it on the theme tokens (`bg-muted`, `text-muted-foreground`…). A custom component you build in a feature folder still wraps shadcn parts wherever it can.
+
+## 2. Folder structure
 
 This project stores **shared code at the root, outside `app/`**, and **colocates route-specific code inside the route** in private folders. The Next.js docs call this "split project files by feature or route." Keep to it and don't mix in other strategies.
 
@@ -87,7 +100,7 @@ Types for the UP backend (`../UP`) are generated from its OpenAPI document. Neve
 
 If route-specific code later gets shared, move it up to the root folders. Don't import one route's `_components` into another route.
 
-## 2. Routing file conventions
+## 3. Routing file conventions
 
 A folder is a URL segment. It becomes public only when it contains `page.tsx` or `route.ts`. Other files in it are safe to colocate.
 
@@ -119,11 +132,11 @@ Folder naming patterns:
 
 Use route groups to give a subset of routes their own layout or `loading.tsx` without changing URLs. Multiple root layouts are allowed only through route groups, and each one renders `<html>`/`<body>`.
 
-## 3. Components
+## 4. Components
 
 For anything visual (layouts, components, Tailwind classes, CSS), also follow the **`mobile-first-ui`** skill. The app is mobile first.
 
-- **Use shadcn/ui components first.** Before building any UI piece by hand (badge, button, card, carousel, separator, dialog, tabs, pagination, skeleton…), check the Base UI catalogue at https://ui.shadcn.com/docs/components/base. If a component fits, add it with `npx shadcn@latest add <name>` and use it as documented, through its own props (`variant`, `size`) rather than restyling it with custom classes. Use `className` only for layout and position, such as placing a `Badge` over an image. Build custom markup only when no shadcn component fits. The CLI may skip runtime dependencies (`@base-ui/react`, `class-variance-authority`), so check that `npm run build` passes after adding one.
+- **shadcn/ui first.** See section 1 (the shadcn/ui rule). It applies to every component in this section.
 
 - **Server Components by default.** Add `"use client"` only to the smallest leaf that needs state, effects, event handlers or browser APIs. Keep pages and layouts as server components, and pass server data down as props.
 - Fetch data in server components or in `_lib`/`lib` functions, not in client `useEffect`, unless it is truly client-only.
@@ -131,7 +144,7 @@ For anything visual (layouts, components, Tailwind classes, CSS), also follow th
 - Use `next/link` for internal navigation, `next/image` for images, `next/font` for fonts, and the `metadata` export or `generateMetadata` for `<head>` tags.
 - `params` and `searchParams` are Promises. `await` them, and check the page/layout API reference for the current typing helpers.
 
-## 4. Naming
+## 5. Naming
 
 - Routing files use the exact lowercase names from the table above (`page.tsx`, `layout.tsx`, …).
 - Route folders use lowercase kebab-case (`app/user-settings/`), since they become URLs.
@@ -139,7 +152,7 @@ For anything visual (layouts, components, Tailwind classes, CSS), also follow th
 - Hooks are named `useThing.ts`. Utilities and other modules use camelCase or kebab-case. Use one style per folder.
 - Prefer named exports for shared components. Routing files use `export default`, which Next.js requires.
 
-## 5. Function syntax: arrow functions everywhere
+## 6. Function syntax: arrow functions everywhere
 
 Write **every function as an arrow function** assigned to a `const`, never as a `function` declaration. The only exception is a class method whose body needs several statements: write it as a method declaration. A class member with a single-expression body is still an arrow property (`toggle = () => this.open.update(...)`). This covers:
 
@@ -169,7 +182,7 @@ export default ProductPage;
 - Use an async arrow (`const X = async () => {}`) for anything that awaits.
 - Exception: `lib/api/schema.ts` is generated, so leave it as the generator writes it.
 
-## 6. No comments
+## 7. No comments
 
 Don't write comments in this app, whether `//`, `/* */` or JSX `{/* */}`. The code itself must explain what it does:
 
@@ -179,11 +192,12 @@ Don't write comments in this app, whether `//`, `/* */` or JSX `{/* */}`. The co
 
 Exception: generated files such as `lib/api/schema.ts` keep their generated comments.
 
-## 7. Before you finish
+## 8. Before you finish
 
-- Did every new file land where section 1 says it should?
-- Is every function an arrow function (section 5)?
-- Are there no comments (section 6)?
+- Is every UI piece a shadcn/ui component, with custom markup only where none fits (section 1)?
+- Did every new file land where section 2 says it should?
+- Is every function an arrow function (section 6)?
+- Are there no comments (section 7)?
 - Is `"use client"` only where it's needed?
 - Did you avoid deprecated APIs from the version-matched docs?
 - Run `npm run lint`. For larger changes, also run `npm run build`.

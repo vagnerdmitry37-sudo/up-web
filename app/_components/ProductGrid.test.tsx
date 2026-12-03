@@ -10,7 +10,8 @@ const product = (id: string, name: string): Product => ({
   name,
   seoDescription: "Three hours through the old town",
   shortDescription: "",
-  price: 25,
+  status: "Published",
+  prices: [],
 });
 
 const productTypeLabels = new Map<ProductType, string>([["GroupExcursion", "Group excursion"]]);

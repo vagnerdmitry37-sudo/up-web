@@ -1,0 +1,70 @@
+import Image from "next/image";
+import { MapPinIcon } from "lucide-react";
+import { RichText } from "@/components/RichText";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type { MeetingPoint } from "@/lib/api/models";
+import { translate } from "@/lib/translations";
+
+const coverSizes = "(min-width: 640px) 160px, 100vw";
+
+type ProductMeetingPointsProps = {
+  title: string;
+  meetingPoints: MeetingPoint[];
+};
+
+export const ProductMeetingPoints = ({ title, meetingPoints }: ProductMeetingPointsProps) => {
+  if (meetingPoints.length === 0) return null;
+
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <ul className="flex flex-col gap-4">
+        {meetingPoints.map((meetingPoint) => (
+          <li key={meetingPoint.id}>
+            <MeetingPointCard meetingPoint={meetingPoint} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
+  const [cover] = meetingPoint.images;
+  const name = translate(meetingPoint.name);
+
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-4 sm:flex-row">
+        {cover && (
+          <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-muted sm:w-40">
+            <Image
+              src={cover.url}
+              alt={name ?? ""}
+              fill
+              sizes={coverSizes}
+              unoptimized
+              className="object-cover"
+            />
+          </div>
+        )}
+        <div className="flex min-w-0 flex-col gap-2">
+          <span className="font-semibold break-words">{name}</span>
+          <RichText html={translate(meetingPoint.description)} />
+          <Button
+            variant="outline"
+            className="self-start"
+            nativeButton={false}
+            render={
+              <a href={meetingPoint.mapUrl} target="_blank" rel="noopener noreferrer" />
+            }
+          >
+            <MapPinIcon aria-hidden="true" />
+            Open in Google Maps
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};

@@ -52,7 +52,6 @@ export const ProductGrid = ({ products, coverUrls, productTypeLabels }: ProductG
                 <span className="line-clamp-3 break-words text-sm text-muted-foreground">
                   {product.shortDescription || product.seoDescription}
                 </span>
-                <span className="mt-auto pt-2 font-medium">{product.price}</span>
               </div>
             </Link>
           </li>

@@ -4,7 +4,6 @@ import { apiUrl } from "@/lib/api/api-url";
 import {
   getProduct,
   getProductCoverUrls,
-  getProductImages,
   getProducts,
 } from "@/lib/products";
 
@@ -23,7 +22,8 @@ const product = (id: string): Product => ({
   name: `Product ${id}`,
   seoDescription: "",
   shortDescription: "",
-  price: 25,
+  status: "Published",
+  prices: [],
 });
 
 const products = (count: number, offset = 0) =>
@@ -146,26 +146,6 @@ describe("getProduct", () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 500));
 
     await expect(getProduct("p1")).rejects.toThrow("Failed to fetch product p1: 500");
-  });
-});
-
-describe("getProductImages", () => {
-  it("asks for the images of one product", async () => {
-    const images = [image("p1", 0, "https://img.test/a.webp")];
-    fetchMock.mockResolvedValueOnce(respondWith(images));
-
-    expect(await getProductImages("p1")).toEqual(images);
-    expect(requestedUrl(0).pathname).toBe("/api/images");
-    expect(requestedUrl(0).searchParams.get("entityType")).toBe("Product");
-    expect(requestedUrl(0).searchParams.getAll("entityIds")).toEqual(["p1"]);
-  });
-
-  it("fails when the API cannot return the images", async () => {
-    fetchMock.mockResolvedValueOnce(respondWith({}, 500));
-
-    await expect(getProductImages("p1")).rejects.toThrow(
-      "Failed to fetch images of product p1: 500",
-    );
   });
 });
 

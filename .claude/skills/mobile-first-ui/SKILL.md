@@ -7,6 +7,8 @@ This app is **mobile first**. Most users are on phones. Design and build for a ~
 
 Styling uses **Tailwind CSS v4** with shadcn/ui theme tokens (`bg-background`, `text-muted-foreground`, `bg-card`, …) defined in `app/globals.css`. Use the tokens instead of raw colors, so dark mode keeps working.
 
+**Use shadcn/ui components first** (https://ui.shadcn.com/docs/components). Write custom markup only when no shadcn component fits. The full rule is section 1 of the `nextjs-developer` skill.
+
 ## 1. Write mobile styles first, then add breakpoints
 
 Tailwind classes without a prefix apply to **every** screen size, starting from the smallest. Prefixed classes apply **from that width up**:
