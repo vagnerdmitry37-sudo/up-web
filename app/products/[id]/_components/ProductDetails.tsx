@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { ProductDetails as ProductDetailsData } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
-import { PageTitle, Text } from "@/components/Typography";
+import { PageTitle } from "@/components/Typography";
 import { ProductGallery } from "./ProductGallery";
+import { ProductInclusions } from "./ProductInclusions";
 import { ProductMeetingPoints } from "./ProductMeetingPoints";
 import { ProductTextSection } from "./ProductTextSection";
+import { RouteStops } from "./RouteStops";
 import {
   galleryColumnClassName,
   layoutClassName,
@@ -20,7 +22,6 @@ export type ProductTypeDetailsProps = {
 type ProductDetailsProps = ProductTypeDetailsProps & {
   planTitle?: string;
   meetingPointsTitle?: string;
-  summary?: ReactNode;
   children?: ReactNode;
 };
 
@@ -29,7 +30,6 @@ export const ProductDetails = ({
   typeLabel,
   planTitle = "Plan",
   meetingPointsTitle = "Meeting points",
-  summary,
   children,
 }: ProductDetailsProps) => {
   const name = translate(product.name) ?? "";
@@ -40,19 +40,21 @@ export const ProductDetails = ({
         <div className={summaryColumnClassName}>
           <Badge variant="secondary">{typeLabel}</Badge>
           <PageTitle>{name}</PageTitle>
-          <Text className="break-words">{translate(product.shortDescription)}</Text>
-          {summary}
+          <RouteStops product={product} />
         </div>
         <div className={galleryColumnClassName}>
           <ProductGallery images={product.images} productName={name} />
         </div>
       </div>
 
+      <ProductInclusions
+        included={translate(product.included)}
+        notIncluded={translate(product.notIncluded)}
+      />
+
       <div className="flex max-w-3xl flex-col gap-8">
         <ProductTextSection title="Description" html={translate(product.description)} />
         <ProductTextSection title={planTitle} html={translate(product.plan)} />
-        <ProductTextSection title="What's included" html={translate(product.included)} />
-        <ProductTextSection title="Not included" html={translate(product.notIncluded)} />
         {children}
         <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
       </div>

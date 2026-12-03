@@ -1,4 +1,4 @@
-import type { DOMNode, Element } from "html-react-parser";
+import { htmlToDOM, type DOMNode, type Element } from "html-react-parser";
 
 export const ALLOWED_TAGS = new Set([
   "p",
@@ -29,3 +29,49 @@ export const isSafeHref = (href: string | undefined): href is string =>
 
 export const isEmptyHtml = (html: string | null | undefined): boolean =>
   !html || html.replace(/<[^>]*>|&nbsp;/g, "").trim() === "";
+
+export type TitledPoint = {
+  title: string;
+  description?: string;
+};
+
+const POINT_TITLE_TAG = "h3";
+const POINT_TEXT_TAG = "p";
+
+const textOf = (node: DOMNode): string => {
+  if (node.type === "text") return node.data;
+  if (isElement(node)) {
+    if (node.name === "br") return " ";
+    return (node.children as DOMNode[]).map(textOf).join("");
+  }
+  return "";
+};
+
+const normalizeSpaces = (text: string) => text.replace(/\s+/g, " ").trim();
+
+const appendText = (existing: string | undefined, text: string) =>
+  existing ? `${existing} ${text}` : text;
+
+export const toTitledPoints = (html: string | null | undefined): TitledPoint[] => {
+  if (!html || isEmptyHtml(html)) return [];
+
+  const points: TitledPoint[] = [];
+  let currentPoint: TitledPoint | undefined;
+
+  for (const node of htmlToDOM(html) as DOMNode[]) {
+    if (!isElement(node)) continue;
+    const text = normalizeSpaces(textOf(node));
+    if (!text) continue;
+
+    if (node.name === POINT_TITLE_TAG) {
+      currentPoint = { title: text };
+      points.push(currentPoint);
+    } else if (node.name === POINT_TEXT_TAG && currentPoint) {
+      currentPoint.description = appendText(currentPoint.description, text);
+    } else {
+      points.push({ title: text });
+    }
+  }
+
+  return points;
+};
