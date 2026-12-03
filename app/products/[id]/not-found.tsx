@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { PageTitle, Text } from "@/components/Typography";
 
 const ProductNotFound = () => {
   return (
     <div className="flex flex-1 flex-col items-start gap-4">
-      <h1 className="text-2xl font-semibold">Product not found</h1>
-      <p className="text-muted-foreground">
+      <PageTitle>Product not found</PageTitle>
+      <Text>
         This product doesn’t exist or is no longer available.
-      </p>
+      </Text>
       <Link href="/" className="flex min-h-11 items-center underline underline-offset-4">
         Back to all products
       </Link>

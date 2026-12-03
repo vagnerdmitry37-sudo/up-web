@@ -1,5 +1,6 @@
 import { RichText } from "@/components/RichText";
 import { isEmptyHtml } from "@/lib/rich-text";
+import { SectionTitle } from "@/components/Typography";
 
 type ProductTextSectionProps = {
   title: string;
@@ -11,7 +12,7 @@ export const ProductTextSection = ({ title, html }: ProductTextSectionProps) => 
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <SectionTitle>{title}</SectionTitle>
       <RichText html={html} />
     </section>
   );

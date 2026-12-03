@@ -47,7 +47,7 @@ export const RichText = ({ html, className }: RichTextProps) => {
   return (
     <div
       className={cn(
-        "prose prose-neutral max-w-none break-words dark:prose-invert prose-a:break-all",
+        "prose prose-neutral max-w-none break-words dark:prose-invert prose-a:break-all prose-h2:text-xl prose-h2:font-semibold prose-h2:tracking-tight prose-h3:text-base prose-h3:font-semibold",
         className,
       )}
     >

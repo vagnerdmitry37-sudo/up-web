@@ -4,6 +4,7 @@ import { ImageOffIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { ProductType } from "@/lib/api/models";
 import type { Product } from "@/lib/products";
+import { ItemTitle, MutedText } from "@/components/Typography";
 
 const gridClassName = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 const coverClassName = "relative aspect-[4/3] w-full overflow-hidden bg-muted";
@@ -48,10 +49,10 @@ export const ProductGrid = ({ products, coverUrls, productTypeLabels }: ProductG
               </div>
               <div className="flex flex-1 flex-col gap-2 p-5">
                 <Badge variant="secondary">{productTypeLabels.get(product.type)}</Badge>
-                <span className="font-semibold break-words">{product.name}</span>
-                <span className="line-clamp-3 break-words text-sm text-muted-foreground">
+                <ItemTitle>{product.name}</ItemTitle>
+                <MutedText className="line-clamp-3 break-words">
                   {product.shortDescription || product.seoDescription}
-                </span>
+                </MutedText>
               </div>
             </Link>
           </li>

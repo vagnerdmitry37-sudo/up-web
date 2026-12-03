@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getProduct } from "@/lib/products";
 import { getProductTypeLabels } from "@/lib/reference-data";
 import { translate } from "@/lib/translations";
+import { textVariants } from "@/components/Typography";
 import { ProductDetailsSkeleton } from "./_components/ProductDetailsSkeleton";
 import { productDetailsByType } from "./_components/productDetailsByType";
 
@@ -25,7 +26,10 @@ const ProductPage = (props: PageProps<"/products/[id]">) => {
     <div className="flex flex-1 flex-col gap-6">
       <Link
         href="/"
-        className="-my-2 flex min-h-11 items-center self-start text-sm text-muted-foreground hover:text-foreground"
+        className={textVariants({
+          variant: "muted",
+          className: "-my-2 flex min-h-11 items-center self-start hover:text-foreground",
+        })}
       >
         ← All products
       </Link>

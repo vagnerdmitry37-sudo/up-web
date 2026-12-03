@@ -53,9 +53,20 @@ Tailwind classes without a prefix apply to **every** screen size, starting from 
 
 ## 4. Typography and forms
 
+- **Only six text styles**, as components in `components/Typography.tsx` (shadcn has a Typography guide but no components, so this is our one shared text component). Each has a fixed semantic tag and takes `children` and `className` for layout only. Never write ad-hoc `text-*` / `font-*` sizes for our own text. A new style needs a real reason and goes into that file. Where a component can't be the element (`next/link`, `dt`/`dd`, a layout container), use the exported `textVariants({ variant })`, the way shadcn exports `buttonVariants`.
+
+  | Component               | Use                                                   |
+  | ----------------------- | ----------------------------------------------------- |
+  | `<PageTitle>` (`h1`)    | The one `h1` of a page                                |
+  | `<SectionTitle>` (`h2`) | Page sections (Description, Itinerary…)               |
+  | `<ItemTitle>` (`h3`)    | Title of a card or list item                          |
+  | `<Text>` (`p`)          | Normal reading text (`body`)                          |
+  | `<MutedText>` (`p`)     | Secondary text: labels, card descriptions (`muted`)   |
+  | `<Caption>` (`p`)       | Smallest meta text, rarely used (`caption`)           |
+
+  shadcn components (badge, button, card, input…) keep their own built-in text sizes. `RichText` matches its inner `h2`/`h3` to `sectionTitle`/`itemTitle` via `prose-*` modifiers.
 - **Inputs, selects and textareas use at least 16px text** (`text-base`) on phones, otherwise iOS Safari zooms in when they get focus. To use smaller text on desktop, write `text-base sm:text-sm`, never plain `text-sm`.
-- Body text is at least `text-sm` (14px). Prefer `text-base` for paragraphs people read.
-- Scale headings up with breakpoints: `text-2xl sm:text-3xl`.
+- Body text is at least `text-sm` (14px, the `muted` style). Paragraphs people read use `body` (`text-base`). `pageTitle` already scales up with breakpoints.
 - Set the right `type` and `inputMode` on inputs (`type="search"`, `type="email"`, `inputMode="numeric"`), so phones show the right keyboard.
 - Keep line length comfortable on large screens with `max-w-prose` for long text.
 

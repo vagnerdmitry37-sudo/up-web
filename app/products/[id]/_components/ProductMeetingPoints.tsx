@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { MeetingPoint } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
+import { ItemTitle, SectionTitle } from "@/components/Typography";
 
 const coverSizes = "(min-width: 640px) 160px, 100vw";
 
@@ -18,7 +19,7 @@ export const ProductMeetingPoints = ({ title, meetingPoints }: ProductMeetingPoi
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <SectionTitle>{title}</SectionTitle>
       <ul className="flex flex-col gap-4">
         {meetingPoints.map((meetingPoint) => (
           <li key={meetingPoint.id}>
@@ -50,7 +51,7 @@ const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-2">
-          <span className="font-semibold break-words">{name}</span>
+          <ItemTitle>{name}</ItemTitle>
           <RichText html={translate(meetingPoint.description)} />
           <Button
             variant="outline"

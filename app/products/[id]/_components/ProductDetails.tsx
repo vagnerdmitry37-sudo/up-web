@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import type { ProductDetails as ProductDetailsData } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
+import { PageTitle, Text } from "@/components/Typography";
 import { ProductGallery } from "./ProductGallery";
 import { ProductMeetingPoints } from "./ProductMeetingPoints";
 import { ProductTextSection } from "./ProductTextSection";
@@ -38,12 +39,8 @@ export const ProductDetails = ({
       <div className={layoutClassName}>
         <div className={summaryColumnClassName}>
           <Badge variant="secondary">{typeLabel}</Badge>
-          <h1 className="text-2xl font-semibold tracking-tight break-words sm:text-3xl">
-            {name}
-          </h1>
-          <p className="break-words text-muted-foreground">
-            {translate(product.shortDescription)}
-          </p>
+          <PageTitle>{name}</PageTitle>
+          <Text className="break-words">{translate(product.shortDescription)}</Text>
           {summary}
         </div>
         <div className={galleryColumnClassName}>
