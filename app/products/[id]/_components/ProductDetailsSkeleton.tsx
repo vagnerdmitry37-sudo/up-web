@@ -4,7 +4,7 @@ import {
   galleryColumnClassName,
   layoutClassName,
   summaryColumnClassName,
-} from "./productDetailsLayout";
+} from "./ProductDetailsLayout";
 
 export const ProductDetailsSkeleton = () => {
   return (
