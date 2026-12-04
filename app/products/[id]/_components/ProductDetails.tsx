@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
 import type { ProductDetails as ProductDetailsData } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
-import { PageTitle } from "@/components/Typography";
+import { ProductBookingCard } from "./ProductBookingCard";
 import { ProductGallery } from "./ProductGallery";
 import { ProductInclusions } from "./ProductInclusions";
 import { ProductMeetingPoints } from "./ProductMeetingPoints";
 import { ProductPlan } from "./ProductPlan";
 import { ProductTextSection } from "./ProductTextSection";
-import { RouteStops } from "./RouteStops";
 import {
   galleryColumnClassName,
   layoutClassName,
@@ -24,6 +22,8 @@ type ProductDetailsProps = ProductTypeDetailsProps & {
   planTitle?: string;
   descriptionTitle?: string;
   meetingPointsTitle?: string;
+  orderLabel?: string;
+  showsMeetingPointsInHero?: boolean;
   children?: ReactNode;
 };
 
@@ -33,23 +33,35 @@ export const ProductDetails = ({
   planTitle = "Plan",
   descriptionTitle = "Description",
   meetingPointsTitle = "Meeting points",
+  orderLabel = "Book now",
+  showsMeetingPointsInHero = false,
   children,
 }: ProductDetailsProps) => {
   const name = translate(product.name) ?? "";
+  const meetingPointsInHero = showsMeetingPointsInHero && product.meetingPoints.length > 0;
+  const meetingPoints = (
+    <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
+  );
 
   return (
     <article className="flex flex-col gap-10">
       <div className={layoutClassName}>
         <div className={summaryColumnClassName}>
-          <Badge variant="secondary">{typeLabel}</Badge>
-          <PageTitle>{name}</PageTitle>
+          <ProductBookingCard
+            product={product}
+            name={name}
+            typeLabel={typeLabel}
+            orderLabel={orderLabel}
+          />
         </div>
         <div className={galleryColumnClassName}>
-          <ProductGallery images={product.images} productName={name} />
+          {meetingPointsInHero ? (
+            meetingPoints
+          ) : (
+            <ProductGallery images={product.images} productName={name} />
+          )}
         </div>
       </div>
-
-      <RouteStops product={product} />
 
       <ProductInclusions
         included={translate(product.included)}
@@ -63,10 +75,7 @@ export const ProductDetails = ({
           html={translate(product.description)}
         />
         {children}
-        <ProductMeetingPoints
-          title={meetingPointsTitle}
-          meetingPoints={product.meetingPoints}
-        />
+        {!meetingPointsInHero && meetingPoints}
       </div>
     </article>
   );

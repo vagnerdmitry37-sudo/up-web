@@ -8,6 +8,8 @@ export const IndividualTransferDetails = ({ product, typeLabel }: ProductTypeDet
       planTitle="How your transfer works"
       descriptionTitle="About this transfer"
       meetingPointsTitle="Meeting point"
+      orderLabel="Book transfer"
+      showsMeetingPointsInHero
     />
   );
 };
