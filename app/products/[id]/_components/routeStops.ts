@@ -6,10 +6,8 @@ export type RouteStop = {
   place: string;
 };
 
-export const productRouteStops = ({ individualTransfer }: ProductDetails): RouteStop[] => {
-  if (!individualTransfer) return [];
-  return [
-    { label: "From", place: translate(individualTransfer.from) ?? "" },
-    { label: "To", place: translate(individualTransfer.to) ?? "" },
+export const productRouteStops = ({ from, to }: ProductDetails): RouteStop[] =>
+  [
+    { label: "From", place: translate(from) ?? "" },
+    { label: "To", place: translate(to) ?? "" },
   ].filter((stop) => stop.place);
-};
