@@ -3139,6 +3139,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/images/thumbnails": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/images/order": {
         parameters: {
             query?: never;
@@ -4485,6 +4529,10 @@ export interface components {
         };
         CreateProductPlanStepRequest: {
             icon: string;
+            /** Format: time */
+            startTime: null | string;
+            /** Format: time */
+            endTime: null | string;
             title: {
                 [key: string]: string;
             };
@@ -4599,6 +4647,7 @@ export interface components {
             sortOrder: number;
             fileName: string;
             url: string;
+            thumbnailUrl: string;
         };
         JsonElement: unknown;
         LanguageResponse: {
@@ -4637,6 +4686,7 @@ export interface components {
             id: string;
             name: string;
             mapUrl: string;
+            thumbnailUrl: null | string;
         };
         MeetingPointsPageResponse: {
             items: components["schemas"]["MeetingPointResponse"][];
@@ -4757,6 +4807,11 @@ export interface components {
             /** Format: int32 */
             sortOrder: number;
             icon: string;
+            /** Format: time */
+            startTime: null | string;
+            /** Format: time */
+            endTime: null | string;
+            time: null | string;
             title: {
                 [key: string]: string;
             };
@@ -4793,6 +4848,7 @@ export interface components {
             seoDescription: string;
             shortDescription: string;
             prices: components["schemas"]["ProductPriceResponse"][];
+            thumbnailUrl: null | string;
         };
         /** @enum {unknown} */
         ProductSortField: "Name" | "Type" | "Price" | null;
@@ -4828,7 +4884,7 @@ export interface components {
             password: string;
         };
         /** @enum {unknown} */
-        Theme: "Light" | "Dark";
+        Theme: "Light" | "Dark" | "System";
         ThemeOption: {
             value: components["schemas"]["Theme"];
             label: string;
@@ -4903,6 +4959,10 @@ export interface components {
             /** Format: uuid */
             id: string;
             icon: string;
+            /** Format: time */
+            startTime: null | string;
+            /** Format: time */
+            endTime: null | string;
             title: {
                 [key: string]: string;
             };
@@ -5005,6 +5065,7 @@ export interface components {
             largeSuitcases: number;
             /** Format: int32 */
             smallSuitcases: number;
+            thumbnailUrl: null | string;
         };
         VehiclesPageResponse: {
             items: components["schemas"]["VehicleResponse"][];

@@ -29,6 +29,7 @@ export const ProductPlan = ({ title, steps }: ProductPlanProps) => {
               media={<StepIcon aria-hidden="true" />}
               mediaClassName="text-primary"
               title={step.stepTitle}
+              badge={step.time ?? undefined}
               description={translate(step.description)}
             />
           );
