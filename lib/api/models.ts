@@ -11,3 +11,4 @@ export type ProductImage = Schema<"ImageResponse">;
 export type MeetingPoint = Schema<"MeetingPointDetailsResponse">;
 export type ProductPlanStep = Schema<"ProductPlanStepResponse">;
 export type ReferenceData = Schema<"ReferenceDataResponse">;
+export type Vehicle = Schema<"VehicleDetailsResponse">;

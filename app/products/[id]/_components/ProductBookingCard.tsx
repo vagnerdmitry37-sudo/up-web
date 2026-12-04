@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import type { ProductDetails } from "@/lib/api/models";
 import { productPriceMock } from "./productPriceMock";
 import { productRouteStops } from "./routeStops";
+import { productCapacityRows } from "./vehicleCapacity";
 
 type ProductBookingCardProps = {
   product: ProductDetails;
@@ -41,6 +42,7 @@ export const ProductBookingCard = ({
   orderLabel,
 }: ProductBookingCardProps) => {
   const stops = productRouteStops(product);
+  const capacityRows = productCapacityRows(product);
 
   return (
     <div className="flex flex-col gap-5">
@@ -60,7 +62,9 @@ export const ProductBookingCard = ({
         {stops.map((stop) => (
           <DetailRow key={stop.label} label={stop.label} value={stop.place} />
         ))}
-        <DetailRow label="Passengers" value={productPriceMock.capacity} />
+        {capacityRows.map((row) => (
+          <DetailRow key={row.label} label={row.label} value={row.value} />
+        ))}
         <Separator className="my-1" />
         <TotalRow
           label={`Total ${productPriceMock.unit}`}
