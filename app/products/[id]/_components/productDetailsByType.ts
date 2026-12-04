@@ -1,12 +1,14 @@
 import type { ComponentType } from "react";
 import type { ProductType } from "@/lib/api/models";
+import { GroupExcursionDetails } from "./GroupExcursionDetails";
+import { GroupTransferDetails } from "./GroupTransferDetails";
 import { IndividualExcursionDetails } from "./IndividualExcursionDetails";
 import { IndividualTransferDetails } from "./IndividualTransferDetails";
-import { ProductDetails, type ProductTypeDetailsProps } from "./ProductDetails";
+import type { ProductTypeDetailsProps } from "./ProductDetails";
 
 export const productDetailsByType: Record<ProductType, ComponentType<ProductTypeDetailsProps>> = {
   IndividualExcursion: IndividualExcursionDetails,
-  GroupExcursion: ProductDetails,
+  GroupExcursion: GroupExcursionDetails,
   IndividualTransfer: IndividualTransferDetails,
-  GroupTransfer: ProductDetails,
+  GroupTransfer: GroupTransferDetails,
 };
