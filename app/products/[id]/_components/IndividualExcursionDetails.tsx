@@ -7,7 +7,6 @@ export const IndividualExcursionDetails = ({ product, typeLabel }: ProductTypeDe
       typeLabel={typeLabel}
       planTitle="Itinerary"
       descriptionTitle="About this excursion"
-      meetingPointsTitle="Meeting point"
       orderLabel="Book excursion"
     />
   );

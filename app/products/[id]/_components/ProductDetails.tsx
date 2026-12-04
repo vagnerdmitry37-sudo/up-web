@@ -21,7 +21,6 @@ export type ProductTypeDetailsProps = {
 type ProductDetailsProps = ProductTypeDetailsProps & {
   planTitle?: string;
   descriptionTitle?: string;
-  meetingPointsTitle?: string;
   orderLabel?: string;
   children?: ReactNode;
 };
@@ -31,7 +30,6 @@ export const ProductDetails = ({
   typeLabel,
   planTitle = "Plan",
   descriptionTitle = "Description",
-  meetingPointsTitle = "Meeting points",
   orderLabel = "Book now",
   children,
 }: ProductDetailsProps) => {
@@ -49,10 +47,7 @@ export const ProductDetails = ({
           />
         </div>
         <div className={galleryColumnClassName}>
-          <ProductMeetingPoints
-            title={meetingPointsTitle}
-            meetingPoints={product.meetingPoints}
-          />
+          <ProductMeetingPoints meetingPoints={product.meetingPoints} />
         </div>
       </div>
 

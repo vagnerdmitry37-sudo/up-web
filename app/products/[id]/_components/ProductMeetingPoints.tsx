@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import type { MeetingPoint } from "@/lib/api/models";
@@ -17,11 +18,10 @@ const coverSizes = "(min-width: 640px) 128px, 100vw";
 const thumbnailSize = 40;
 
 type ProductMeetingPointsProps = {
-  title: string;
   meetingPoints: MeetingPoint[];
 };
 
-export const ProductMeetingPoints = ({ title, meetingPoints }: ProductMeetingPointsProps) => {
+export const ProductMeetingPoints = ({ meetingPoints }: ProductMeetingPointsProps) => {
   if (meetingPoints.length === 0) return null;
 
   const [firstMeetingPoint] = meetingPoints;
@@ -29,7 +29,14 @@ export const ProductMeetingPoints = ({ title, meetingPoints }: ProductMeetingPoi
 
   return (
     <section className="flex flex-col gap-3">
-      <SectionTitle>{title}</SectionTitle>
+      <div className="flex items-center gap-2">
+        <SectionTitle>{hasSingleMeetingPoint ? "Meeting point" : "Meeting points"}</SectionTitle>
+        {!hasSingleMeetingPoint && (
+          <Badge variant="secondary" className="tabular-nums">
+            {meetingPoints.length}
+          </Badge>
+        )}
+      </div>
       {hasSingleMeetingPoint ? (
         <MeetingPointCard meetingPoint={firstMeetingPoint} />
       ) : (
