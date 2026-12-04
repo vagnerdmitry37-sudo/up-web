@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { MapPinIcon } from "lucide-react";
-import { RichText } from "@/components/RichText";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 import type { MeetingPoint } from "@/lib/api/models";
 import { googleMapsLinkFor, isGoogleMapsEmbedUrl } from "@/lib/google-maps";
 import { translate } from "@/lib/translations";
-import { ItemTitle, SectionTitle } from "@/components/Typography";
+import { SectionTitle } from "@/components/Typography";
 
 const coverSizes = "(min-width: 640px) 128px, 100vw";
 
@@ -35,23 +34,24 @@ export const ProductMeetingPoints = ({ title, meetingPoints }: ProductMeetingPoi
 const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
   const [cover] = meetingPoint.images;
   const name = translate(meetingPoint.name);
+  const description = translate(meetingPoint.description);
   const hasMap = isGoogleMapsEmbedUrl(meetingPoint.mapUrl);
   const mapLink = googleMapsLinkFor(meetingPoint.mapUrl);
 
   return (
-    <Card className={hasMap ? "pt-0" : undefined}>
+    <div className="flex flex-col gap-4">
       {hasMap && (
         <iframe
           title={name ? `Map: ${name}` : "Meeting point map"}
           src={meetingPoint.mapUrl}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="block aspect-video w-full border-0 border-b bg-muted"
+          className="block aspect-video w-full rounded-lg border-0 bg-muted"
         />
       )}
-      <CardContent className="flex flex-col gap-4 sm:flex-row">
+      <div className="flex flex-col gap-4 sm:flex-row">
         {cover && (
-          <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-muted sm:w-32">
+          <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-muted sm:aspect-auto sm:w-32">
             <Image
               src={cover.url}
               alt={name ?? ""}
@@ -62,24 +62,26 @@ const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
             />
           </div>
         )}
-        <div className="flex min-w-0 flex-col gap-2">
-          <ItemTitle>{name}</ItemTitle>
-          <RichText html={translate(meetingPoint.description)} />
-          {mapLink && (
-            <Button
-              variant="outline"
-              className="self-start"
-              nativeButton={false}
-              render={
-                <a href={mapLink} target="_blank" rel="noopener noreferrer" />
-              }
-            >
-              <MapPinIcon aria-hidden="true" />
-              Open in Google Maps
-            </Button>
+        <ItemContent className="min-w-0">
+          <ItemTitle className="line-clamp-none">{name}</ItemTitle>
+          {description && (
+            <ItemDescription className="line-clamp-none">{description}</ItemDescription>
           )}
-        </div>
-      </CardContent>
-    </Card>
+        </ItemContent>
+      </div>
+      {mapLink && (
+        <Button
+          variant="outline"
+          className="w-full"
+          nativeButton={false}
+          render={
+            <a href={mapLink} target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          <MapPinIcon aria-hidden="true" />
+          Open in Google Maps
+        </Button>
+      )}
+    </div>
   );
 };

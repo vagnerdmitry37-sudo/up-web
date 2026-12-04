@@ -9,7 +9,6 @@ export const IndividualTransferDetails = ({ product, typeLabel }: ProductTypeDet
       descriptionTitle="About this transfer"
       meetingPointsTitle="Meeting point"
       orderLabel="Book transfer"
-      showsMeetingPointsInHero
     />
   );
 };

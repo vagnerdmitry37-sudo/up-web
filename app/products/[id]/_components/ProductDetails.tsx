@@ -23,7 +23,6 @@ type ProductDetailsProps = ProductTypeDetailsProps & {
   descriptionTitle?: string;
   meetingPointsTitle?: string;
   orderLabel?: string;
-  showsMeetingPointsInHero?: boolean;
   children?: ReactNode;
 };
 
@@ -34,14 +33,9 @@ export const ProductDetails = ({
   descriptionTitle = "Description",
   meetingPointsTitle = "Meeting points",
   orderLabel = "Book now",
-  showsMeetingPointsInHero = false,
   children,
 }: ProductDetailsProps) => {
   const name = translate(product.name) ?? "";
-  const meetingPointsInHero = showsMeetingPointsInHero && product.meetingPoints.length > 0;
-  const meetingPoints = (
-    <ProductMeetingPoints title={meetingPointsTitle} meetingPoints={product.meetingPoints} />
-  );
 
   return (
     <article className="flex flex-col gap-10">
@@ -55,11 +49,10 @@ export const ProductDetails = ({
           />
         </div>
         <div className={galleryColumnClassName}>
-          {meetingPointsInHero ? (
-            meetingPoints
-          ) : (
-            <ProductGallery images={product.images} productName={name} />
-          )}
+          <ProductMeetingPoints
+            title={meetingPointsTitle}
+            meetingPoints={product.meetingPoints}
+          />
         </div>
       </div>
 
@@ -70,12 +63,12 @@ export const ProductDetails = ({
 
       <div className="flex max-w-3xl flex-col gap-8">
         <ProductPlan title={planTitle} steps={product.planSteps} />
+        <ProductGallery images={product.images} productName={name} />
         <ProductTextSection
           title={descriptionTitle}
           html={translate(product.description)}
         />
         {children}
-        {!meetingPointsInHero && meetingPoints}
       </div>
     </article>
   );
