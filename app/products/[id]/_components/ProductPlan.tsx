@@ -1,13 +1,13 @@
 import { SectionTitle } from "@/components/Typography";
 import { ItemGroup } from "@/components/ui/item";
-import type { ProductPlanStep } from "@/lib/api/models";
+import type { PlanStep } from "@/lib/api/models";
 import { translate } from "@/lib/translations";
 import { TitledItem } from "./TitledItem";
 import { planStepIcon } from "./planStepIcons";
 
 type ProductPlanProps = {
   title: string;
-  steps: ProductPlanStep[];
+  steps: PlanStep[];
 };
 
 export const ProductPlan = ({ title, steps }: ProductPlanProps) => {

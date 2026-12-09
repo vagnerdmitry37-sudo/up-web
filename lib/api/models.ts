@@ -9,6 +9,6 @@ export type ProductType = Schema<"ProductType">;
 export type ProductsPageResponse = Schema<"ProductsPageResponse">;
 export type ProductImage = Schema<"ImageResponse">;
 export type MeetingPoint = Schema<"MeetingPointDetailsResponse">;
-export type ProductPlanStep = Schema<"ProductPlanStepResponse">;
+export type PlanStep = Schema<"PlanStepResponse">;
 export type ReferenceData = Schema<"ReferenceDataResponse">;
 export type Vehicle = Schema<"VehicleDetailsResponse">;

@@ -1022,9 +1022,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ProductPlanStepsPageResponse"];
-                        "application/json": components["schemas"]["ProductPlanStepsPageResponse"];
-                        "text/json": components["schemas"]["ProductPlanStepsPageResponse"];
+                        "text/plain": components["schemas"]["PlanStepsPageResponse"];
+                        "application/json": components["schemas"]["PlanStepsPageResponse"];
+                        "text/json": components["schemas"]["PlanStepsPageResponse"];
                     };
                 };
                 /** @description Bad Request */
@@ -1073,9 +1073,9 @@ export interface paths {
             };
             requestBody: {
                 content: {
-                    "application/json": components["schemas"]["UpdateProductPlanStepRequest"][];
-                    "text/json": components["schemas"]["UpdateProductPlanStepRequest"][];
-                    "application/*+json": components["schemas"]["UpdateProductPlanStepRequest"][];
+                    "application/json": components["schemas"]["UpdatePlanStepRequest"][];
+                    "text/json": components["schemas"]["UpdatePlanStepRequest"][];
+                    "application/*+json": components["schemas"]["UpdatePlanStepRequest"][];
                 };
             };
             responses: {
@@ -1085,9 +1085,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ProductPlanStepResponse"][];
-                        "application/json": components["schemas"]["ProductPlanStepResponse"][];
-                        "text/json": components["schemas"]["ProductPlanStepResponse"][];
+                        "text/plain": components["schemas"]["PlanStepResponse"][];
+                        "application/json": components["schemas"]["PlanStepResponse"][];
+                        "text/json": components["schemas"]["PlanStepResponse"][];
                     };
                 };
                 /** @description Bad Request */
@@ -1136,9 +1136,9 @@ export interface paths {
             };
             requestBody: {
                 content: {
-                    "application/json": components["schemas"]["CreateProductPlanStepRequest"][];
-                    "text/json": components["schemas"]["CreateProductPlanStepRequest"][];
-                    "application/*+json": components["schemas"]["CreateProductPlanStepRequest"][];
+                    "application/json": components["schemas"]["CreatePlanStepRequest"][];
+                    "text/json": components["schemas"]["CreatePlanStepRequest"][];
+                    "application/*+json": components["schemas"]["CreatePlanStepRequest"][];
                 };
             };
             responses: {
@@ -1148,9 +1148,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ProductPlanStepResponse"][];
-                        "application/json": components["schemas"]["ProductPlanStepResponse"][];
-                        "text/json": components["schemas"]["ProductPlanStepResponse"][];
+                        "text/plain": components["schemas"]["PlanStepResponse"][];
+                        "application/json": components["schemas"]["PlanStepResponse"][];
+                        "text/json": components["schemas"]["PlanStepResponse"][];
                     };
                 };
                 /** @description Bad Request */
@@ -1274,9 +1274,9 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "text/plain": components["schemas"]["ProductPlanStepResponse"][];
-                        "application/json": components["schemas"]["ProductPlanStepResponse"][];
-                        "text/json": components["schemas"]["ProductPlanStepResponse"][];
+                        "text/plain": components["schemas"]["PlanStepResponse"][];
+                        "application/json": components["schemas"]["PlanStepResponse"][];
+                        "text/json": components["schemas"]["PlanStepResponse"][];
                     };
                 };
                 /** @description Bad Request */
@@ -4646,7 +4646,7 @@ export interface components {
             customerId: string;
             items: components["schemas"]["CreateOrderItemRequest"][];
         };
-        CreateProductPlanStepRequest: {
+        CreatePlanStepRequest: {
             icon: string;
             /** Format: time */
             startTime: null | string;
@@ -4875,12 +4875,31 @@ export interface components {
             value: components["schemas"]["OrderStatus"];
             label: string;
         };
-        /** @enum {unknown} */
-        PricingType: "PerPerson" | "PerGroup" | "PerVehicle";
-        PricingTypeOption: {
-            value: components["schemas"]["PricingType"];
-            label: string;
+        PlanStepResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            sortOrder: number;
+            icon: string;
+            /** Format: time */
+            startTime: null | string;
+            /** Format: time */
+            endTime: null | string;
+            time: null | string;
+            title: {
+                [key: string]: string;
+            };
+            description: {
+                [key: string]: string;
+            };
         };
+        PlanStepsPageResponse: {
+            items: components["schemas"]["PlanStepResponse"][];
+            /** Format: int32 */
+            totalRecords: number;
+        };
+        /** @enum {unknown} */
+        PricingType: "PerPerson" | "PerGroup";
         ProblemDetails: {
             type?: null | string;
             title?: null | string;
@@ -4893,6 +4912,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             type: components["schemas"]["ProductType"];
+            pricingType: components["schemas"]["PricingType"];
             status: components["schemas"]["ProductStatus"];
             name: {
                 [key: string]: string;
@@ -4922,30 +4942,7 @@ export interface components {
             images: components["schemas"]["ImageResponse"][];
             meetingPoints: components["schemas"]["MeetingPointDetailsResponse"][];
             vehicles: components["schemas"]["VehicleDetailsResponse"][];
-            planSteps: components["schemas"]["ProductPlanStepResponse"][];
-        };
-        ProductPlanStepResponse: {
-            /** Format: uuid */
-            id: string;
-            /** Format: int32 */
-            sortOrder: number;
-            icon: string;
-            /** Format: time */
-            startTime: null | string;
-            /** Format: time */
-            endTime: null | string;
-            time: null | string;
-            title: {
-                [key: string]: string;
-            };
-            description: {
-                [key: string]: string;
-            };
-        };
-        ProductPlanStepsPageResponse: {
-            items: components["schemas"]["ProductPlanStepResponse"][];
-            /** Format: int32 */
-            totalRecords: number;
+            planSteps: components["schemas"]["PlanStepResponse"][];
         };
         ProductPriceRequest: {
             /** Format: uuid */
@@ -4966,6 +4963,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             type: components["schemas"]["ProductType"];
+            pricingType: components["schemas"]["PricingType"];
             status: components["schemas"]["ProductStatus"];
             name: string;
             seoDescription: string;
@@ -4991,14 +4989,10 @@ export interface components {
         ProductTypeOption: {
             value: components["schemas"]["ProductType"];
             label: string;
-            pricingType: components["schemas"]["PricingType"];
-            /** Format: int32 */
-            maxMeetingPoints: null | number;
         };
         ReferenceDataResponse: {
             productTypes: components["schemas"]["ProductTypeOption"][];
             productStatuses: components["schemas"]["ProductStatusOption"][];
-            pricingTypes: components["schemas"]["PricingTypeOption"][];
             orderStatuses: components["schemas"]["OrderStatusOption"][];
             themes: components["schemas"]["ThemeOption"][];
             daysOfWeek: components["schemas"]["DayOfWeekOption"][];
@@ -5122,7 +5116,7 @@ export interface components {
             /** Format: uuid */
             customerId: string;
         };
-        UpdateProductPlanStepRequest: {
+        UpdatePlanStepRequest: {
             /** Format: uuid */
             id: string;
             icon: string;
