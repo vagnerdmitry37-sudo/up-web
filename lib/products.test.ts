@@ -113,7 +113,7 @@ describe("getProduct", () => {
   it("returns the requested product", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({ product: product("p1"), planSteps: [] }));
 
-    const result = await getProduct("p1", "en");
+    const result = await getProduct("p1");
 
     expect(result?.id).toBe("p1");
     expect(result?.planSteps).toEqual([]);
@@ -123,7 +123,7 @@ describe("getProduct", () => {
   it("encodes the id so it cannot change the path", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 404));
 
-    await getProduct("p1/../p2?x=1", "en");
+    await getProduct("p1/../p2?x=1");
 
     expect(requestedUrl(0).pathname).toBe("/api/products/p1%2F..%2Fp2%3Fx%3D1");
   });
@@ -131,19 +131,19 @@ describe("getProduct", () => {
   it("returns nothing for an unknown product", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 404));
 
-    expect(await getProduct("missing", "en")).toBeUndefined();
+    expect(await getProduct("missing")).toBeUndefined();
   });
 
   it("returns nothing for a malformed id", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 400));
 
-    expect(await getProduct("not-a-uuid", "en")).toBeUndefined();
+    expect(await getProduct("not-a-uuid")).toBeUndefined();
   });
 
   it("fails on a server error instead of showing not found", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 500));
 
-    await expect(getProduct("p1", "en")).rejects.toThrow("Failed to fetch product p1: 500");
+    await expect(getProduct("p1")).rejects.toThrow("Failed to fetch product p1: 500");
   });
 });
 

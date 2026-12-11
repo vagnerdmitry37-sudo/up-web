@@ -27,6 +27,7 @@ export const en = {
     light: "Light",
     dark: "Dark",
     language: "Language",
+    currency: "Currency",
   },
   product: {
     allProducts: "← All products",
@@ -59,8 +60,10 @@ export const en = {
     and: "and",
     photos: "{name} photos",
     photoOf: "{name}, photo {index} of {total}",
-    total: "Total {unit}",
-    pricePerVehicle: "per vehicle",
+    price: "Price {unit}",
+    perPerson: "per person",
+    perGroup: "per group",
+    everyDay: "Every day",
     priceNote:
       "Free cancellation up to 24 hours before pickup. Flight delays are tracked, so your driver waits at no extra cost.",
   },

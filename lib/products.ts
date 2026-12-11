@@ -60,12 +60,9 @@ export const getProductCoverUrls = async (
   return coverUrls;
 };
 
-export const getProduct = async (
-  id: string,
-  language: SiteLanguage,
-): Promise<ProductDetails | undefined> => {
+export const getProduct = async (id: string): Promise<ProductDetails | undefined> => {
   const response = await fetch(
-    apiUrl(`/api/products/${encodeURIComponent(id)}?language=${language}`),
+    apiUrl(`/api/products/${encodeURIComponent(id)}`),
   );
   const isMissingOrInvalidId =
     response.status === 404 || response.status === 400;

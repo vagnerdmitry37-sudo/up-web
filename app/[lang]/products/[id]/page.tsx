@@ -16,7 +16,7 @@ export const generateMetadata = async (
 ): Promise<Metadata> => {
   const { id } = await props.params;
   const language = await getLanguage();
-  const product = await getProduct(id, language);
+  const product = await getProduct(id);
   if (!product) return {};
   return {
     title: translate(product.name, language),
@@ -52,7 +52,7 @@ const ProductContent = async ({
 }: Pick<PageProps<"/[lang]/products/[id]">, "params">) => {
   const { id } = await params;
   const language = await getLanguage();
-  const product = await getProduct(id, language);
+  const product = await getProduct(id);
   if (!product) notFound();
 
   const productTypeLabels = await getProductTypeLabels(language);

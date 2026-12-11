@@ -1494,9 +1494,7 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: {
-                    language?: string;
-                };
+                query?: never;
                 header?: never;
                 path: {
                     id: string;
@@ -4626,6 +4624,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/currencies/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["PublicCurrencyResponse"][];
+                        "application/json": components["schemas"]["PublicCurrencyResponse"][];
+                        "text/json": components["schemas"]["PublicCurrencyResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/currencies/by-ids": {
         parameters: {
             query?: never;
@@ -5700,6 +5735,12 @@ export interface components {
             /** Format: int32 */
             index: number;
         };
+        DepartureDatesResponse: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+        };
         /** @enum {unknown} */
         HistoryOperation: "Created" | "Updated" | "Deleted";
         HistoryRecordResponse: {
@@ -5833,7 +5874,6 @@ export interface components {
             icon: string;
             /** Format: int32 */
             durationMinutes: null | number;
-            duration: null | string;
             title: {
                 [key: string]: string;
             };
@@ -5857,10 +5897,12 @@ export interface components {
             instance?: null | string;
         };
         ProductDepartureResponse: {
+            /** Format: time */
             startTime: string;
-            days: string;
+            days: components["schemas"]["DayOfWeek"][];
+            dates: components["schemas"]["DepartureDatesResponse"][];
             stepTimes: {
-                [key: string]: string;
+                [key: string]: components["schemas"]["StepTimeResponse"];
             };
         };
         ProductDetailsResponse: {
@@ -5950,10 +5992,15 @@ export interface components {
             email: null | string;
             photoUrl: null | string;
         };
+        PublicCurrencyResponse: {
+            code: string;
+            isBase: boolean;
+        };
         PublicProductResponse: {
             product: components["schemas"]["ProductDetailsResponse"];
             planSteps: components["schemas"]["PlanStepResponse"][];
-            duration: null | string;
+            /** Format: int32 */
+            durationMinutes: null | number;
             departures: components["schemas"]["ProductDepartureResponse"][];
         };
         ReferenceDataResponse: {
@@ -6011,6 +6058,12 @@ export interface components {
             userId: string;
             token: string;
             password: string;
+        };
+        StepTimeResponse: {
+            /** Format: time */
+            start: string;
+            /** Format: time */
+            end: null | string;
         };
         /** @enum {unknown} */
         Theme: "Light" | "Dark" | "System";

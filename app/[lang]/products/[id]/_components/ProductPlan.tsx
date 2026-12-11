@@ -1,12 +1,22 @@
 import { SectionTitle } from "@/components/Typography";
 import { ItemGroup } from "@/components/ui/item";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { PlanStep, ProductDeparture } from "@/lib/api/models";
+import type { PlanStep, ProductDeparture, StepTime } from "@/lib/api/models";
+import type { Dictionary } from "@/lib/i18n/dictionary";
+import {
+  formatDateRange,
+  formatDuration,
+  formatList,
+  formatTime,
+  formatWeekday,
+} from "@/lib/i18n/format";
 import type { SiteLanguage } from "@/lib/i18n/languages";
 import { getDictionary, getLanguage } from "@/lib/i18n/server";
 import { translate } from "@/lib/translations";
 import { TitledItem } from "./TitledItem";
 import { planStepIcon } from "./planStepIcons";
+
+const DAYS_IN_WEEK = 7;
 
 type PlanStepsProps = {
   language: SiteLanguage;
@@ -20,8 +30,24 @@ type ProductPlanProps = {
   departures: ProductDeparture[];
 };
 
-const hasSeveralStartTimes = (departures: ProductDeparture[], days: string) =>
-  departures.filter((departure) => departure.days === days).length > 1;
+const daysLabel = (language: SiteLanguage, dictionary: Dictionary, departure: ProductDeparture) => {
+  if (departure.days.length === DAYS_IN_WEEK) return dictionary.product.everyDay;
+  if (departure.days.length > 0) {
+    return formatList(language, departure.days.map((day) => formatWeekday(language, day)));
+  }
+  return formatList(language, departure.dates.map((dates) => formatDateRange(language, dates)));
+};
+
+const stepTimeLabel = (language: SiteLanguage, { start, end }: StepTime) =>
+  end && end !== start
+    ? `${formatTime(language, start)}–${formatTime(language, end)}`
+    : formatTime(language, start);
+
+const stepBadge = (language: SiteLanguage, step: PlanStep, departure?: ProductDeparture) => {
+  const stepTime = departure?.stepTimes[step.id];
+  if (stepTime) return stepTimeLabel(language, stepTime);
+  return step.durationMinutes ? formatDuration(language, step.durationMinutes) : undefined;
+};
 
 const PlanSteps = ({ language, steps, departure }: PlanStepsProps) => (
   <ItemGroup>
@@ -33,7 +59,7 @@ const PlanSteps = ({ language, steps, departure }: PlanStepsProps) => (
           media={<StepIcon aria-hidden="true" />}
           mediaClassName="text-primary"
           title={translate(step.title, language) ?? ""}
-          badge={departure?.stepTimes[step.id] ?? step.duration ?? undefined}
+          badge={stepBadge(language, step, departure)}
           description={translate(step.description, language)}
         />
       );
@@ -47,27 +73,36 @@ export const ProductPlan = async ({ title, steps, departures }: ProductPlanProps
   const shownSteps = steps.filter((step) => translate(step.title, language));
   if (shownSteps.length === 0) return null;
 
+  const tabs = departures.map((departure, index) => ({
+    value: String(index),
+    departure,
+    days: daysLabel(language, dictionary, departure),
+  }));
+  const hasSeveralStartTimes = (days: string) => tabs.filter((tab) => tab.days === days).length > 1;
+
   return (
     <section className="flex flex-col gap-3">
       <SectionTitle>{title}</SectionTitle>
-      {departures.length > 1 ? (
-        <Tabs defaultValue={departures[0].startTime}>
+      {tabs.length > 1 ? (
+        <Tabs defaultValue={tabs[0].value}>
           <TabsList
             aria-label={dictionary.product.departure}
             className="max-w-full flex-wrap justify-start group-data-horizontal/tabs:h-auto"
           >
-            {departures.map(({ startTime, days }) => (
+            {tabs.map(({ value, departure, days }) => (
               <TabsTrigger
-                key={startTime}
-                value={startTime}
+                key={value}
+                value={value}
                 className="h-auto min-h-11 px-3 whitespace-normal"
               >
-                {hasSeveralStartTimes(departures, days) ? `${days} · ${startTime}` : days}
+                {hasSeveralStartTimes(days)
+                  ? `${days} · ${formatTime(language, departure.startTime)}`
+                  : days}
               </TabsTrigger>
             ))}
           </TabsList>
-          {departures.map((departure) => (
-            <TabsContent key={departure.startTime} value={departure.startTime}>
+          {tabs.map(({ value, departure }) => (
+            <TabsContent key={value} value={value}>
               <PlanSteps language={language} steps={shownSteps} departure={departure} />
             </TabsContent>
           ))}

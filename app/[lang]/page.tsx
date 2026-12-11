@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { getCurrency, priceIn, pricingUnit } from "@/lib/currencies";
+import { formatMoney } from "@/lib/i18n/format";
 import { getProductCoverUrls, getProducts } from "@/lib/products";
 import { getProductTypeLabels } from "@/lib/reference-data";
 import { getDictionary, getLanguage } from "@/lib/i18n/server";
@@ -30,10 +32,19 @@ const ProductCatalog = async () => {
     );
   }
 
-  const [coverUrls, productTypeLabels] = await Promise.all([
+  const [coverUrls, productTypeLabels, currency] = await Promise.all([
     getProductCoverUrls(products.map((product) => product.id)),
     getProductTypeLabels(language),
+    getCurrency(language),
   ]);
+  const priceTexts = new Map(
+    products.flatMap((product) => {
+      const price = priceIn(product.prices, currency);
+      if (!price) return [];
+      const amount = formatMoney(language, price.amount, price.currencyCode);
+      return [[product.id, `${amount} ${pricingUnit(dictionary, product.pricingType)}`] as const];
+    }),
+  );
 
   return (
     <ProductGrid
@@ -41,6 +52,7 @@ const ProductCatalog = async () => {
       products={products}
       coverUrls={coverUrls}
       productTypeLabels={productTypeLabels}
+      priceTexts={priceTexts}
     />
   );
 };

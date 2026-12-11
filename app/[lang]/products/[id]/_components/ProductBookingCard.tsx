@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/Typography";
 import { Separator } from "@/components/ui/separator";
 import type { ProductDetails } from "@/lib/api/models";
-import { format } from "@/lib/i18n/format";
+import { getCurrency, priceIn, pricingUnit } from "@/lib/currencies";
+import { format, formatDuration, formatMoney } from "@/lib/i18n/format";
 import { getDictionary, getLanguage } from "@/lib/i18n/server";
-import { productPriceMock } from "./productPriceMock";
 import { productRouteStops } from "./routeStops";
 import { productCapacityRows } from "./vehicleCapacity";
 
@@ -47,6 +47,7 @@ export const ProductBookingCard = async ({
   const dictionary = await getDictionary();
   const stops = productRouteStops(product, language, dictionary);
   const capacityRows = productCapacityRows(product, language, dictionary);
+  const price = priceIn(product.prices, await getCurrency(language));
 
   return (
     <div className="flex flex-col gap-5">
@@ -66,15 +67,26 @@ export const ProductBookingCard = async ({
         {stops.map((stop) => (
           <DetailRow key={stop.label} label={stop.label} value={stop.place} />
         ))}
-        {product.duration && <DetailRow label={dictionary.product.duration} value={product.duration} />}
+        {product.durationMinutes ? (
+          <DetailRow
+            label={dictionary.product.duration}
+            value={formatDuration(language, product.durationMinutes)}
+          />
+        ) : null}
         {capacityRows.map((row) => (
           <DetailRow key={row.label} label={row.label} value={row.value} />
         ))}
-        <Separator className="my-1" />
-        <TotalRow
-          label={format(dictionary.product.total, { unit: dictionary.product.pricePerVehicle })}
-          value={productPriceMock.total}
-        />
+        {price && (
+          <>
+            <Separator className="my-1" />
+            <TotalRow
+              label={format(dictionary.product.price, {
+                unit: pricingUnit(dictionary, product.pricingType),
+              })}
+              value={formatMoney(language, price.amount, price.currencyCode)}
+            />
+          </>
+        )}
       </dl>
       <p className="text-sm text-muted-foreground">{dictionary.product.priceNote}</p>
       <Button type="button" size="lg" className="w-full">

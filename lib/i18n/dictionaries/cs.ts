@@ -22,6 +22,7 @@ export const cs: Dictionary = {
     light: "Světlý",
     dark: "Tmavý",
     language: "Jazyk",
+    currency: "Měna",
   },
   product: {
     allProducts: "← Všechny produkty",
@@ -69,8 +70,10 @@ export const cs: Dictionary = {
     and: "a",
     photos: "{name}: fotografie",
     photoOf: "{name}, fotografie {index} z {total}",
-    total: "Celkem {unit}",
-    pricePerVehicle: "za vůz",
+    price: "Cena {unit}",
+    perPerson: "za osobu",
+    perGroup: "za skupinu",
+    everyDay: "Každý den",
     priceNote:
       "Zrušení zdarma až 24 hodin před vyzvednutím. Zpoždění letu sledujeme, takže na vás řidič počká bez příplatku.",
   },

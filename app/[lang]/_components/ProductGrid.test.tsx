@@ -28,6 +28,7 @@ describe("ProductGrid", () => {
         products={[product("p1", "Old Town Walk")]}
         coverUrls={new Map([["p1", "https://img.test/p1-cover.webp"]])}
         productTypeLabels={productTypeLabels}
+        priceTexts={new Map()}
       />,
     );
 
@@ -45,6 +46,7 @@ describe("ProductGrid", () => {
         products={[product("p1", "Old Town Walk")]}
         coverUrls={new Map()}
         productTypeLabels={productTypeLabels}
+        priceTexts={new Map()}
       />,
     );
 
@@ -58,6 +60,7 @@ describe("ProductGrid", () => {
         products={[product("p2", "Airport transfer")]}
         coverUrls={new Map()}
         productTypeLabels={productTypeLabels}
+        priceTexts={new Map()}
       />,
     );
 
@@ -73,6 +76,7 @@ describe("ProductGrid", () => {
         products={[product("p1", "Old Town Walk"), product("p2", "Airport transfer")]}
         coverUrls={new Map([["p1", "https://img.test/p1-cover.webp"]])}
         productTypeLabels={productTypeLabels}
+        priceTexts={new Map()}
       />,
     );
 

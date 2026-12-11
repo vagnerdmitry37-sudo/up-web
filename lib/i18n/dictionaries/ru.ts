@@ -22,6 +22,7 @@ export const ru: Dictionary = {
     light: "Светлая",
     dark: "Тёмная",
     language: "Язык",
+    currency: "Валюта",
   },
   product: {
     allProducts: "← Все экскурсии и трансферы",
@@ -69,8 +70,10 @@ export const ru: Dictionary = {
     and: "и",
     photos: "{name}: фотографии",
     photoOf: "{name}, фото {index} из {total}",
-    total: "Итого {unit}",
-    pricePerVehicle: "за автомобиль",
+    price: "Цена {unit}",
+    perPerson: "за человека",
+    perGroup: "за группу",
+    everyDay: "Каждый день",
     priceNote:
       "Бесплатная отмена за 24 часа до встречи. Мы следим за задержками рейсов, поэтому водитель дождётся вас без доплаты.",
   },

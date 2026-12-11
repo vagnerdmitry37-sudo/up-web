@@ -17,6 +17,7 @@ type ProductGridProps = {
   products: Product[];
   coverUrls: Map<string, string>;
   productTypeLabels: Map<ProductType, string>;
+  priceTexts: Map<string, string>;
 };
 
 export const ProductGrid = ({
@@ -24,6 +25,7 @@ export const ProductGrid = ({
   products,
   coverUrls,
   productTypeLabels,
+  priceTexts,
 }: ProductGridProps) => {
   return (
     <ul className={gridClassName}>
@@ -60,6 +62,9 @@ export const ProductGrid = ({
                 <MutedText className="line-clamp-3 break-words">
                   {product.shortDescription || product.seoDescription}
                 </MutedText>
+                {priceTexts.has(product.id) && (
+                  <p className="mt-auto pt-2 font-semibold">{priceTexts.get(product.id)}</p>
+                )}
               </div>
             </Link>
           </li>

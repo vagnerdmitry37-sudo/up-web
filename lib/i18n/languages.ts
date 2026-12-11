@@ -8,6 +8,12 @@ export const defaultSiteLanguage: SiteLanguage = "en";
 
 export const LANGUAGE_COOKIE = "site-language";
 
+export const locales: Record<SiteLanguage, string> = {
+  en: "en-GB",
+  cs: "cs-CZ",
+  ru: "ru-RU",
+};
+
 export const languageNames: Record<SiteLanguage, string> = {
   en: "English",
   cs: "Čeština",
