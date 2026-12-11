@@ -69,6 +69,6 @@ export const getProduct = async (
   if (!response.ok) {
     throw new Error(`Failed to fetch product ${id}: ${response.status}`);
   }
-  const { product, planSteps }: PublicProduct = await response.json();
-  return { ...product, planSteps };
+  const { product, ...plan }: PublicProduct = await response.json();
+  return { ...product, ...plan };
 };

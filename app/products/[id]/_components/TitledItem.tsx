@@ -30,14 +30,12 @@ export const TitledItem = ({
         {media}
       </ItemMedia>
       <ItemContent>
-        <ItemTitle className="line-clamp-none">
-          {badge && (
-            <Badge variant="secondary" className="shrink-0 tabular-nums">
-              {badge}
-            </Badge>
-          )}
-          {title}
-        </ItemTitle>
+        {badge && (
+          <Badge variant="secondary" className="tabular-nums">
+            {badge}
+          </Badge>
+        )}
+        <ItemTitle className="line-clamp-none">{title}</ItemTitle>
         {description && (
           <ItemDescription className="line-clamp-none">
             {description}

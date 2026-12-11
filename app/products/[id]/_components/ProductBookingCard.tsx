@@ -62,6 +62,7 @@ export const ProductBookingCard = ({
         {stops.map((stop) => (
           <DetailRow key={stop.label} label={stop.label} value={stop.place} />
         ))}
+        {product.duration && <DetailRow label="Duration" value={product.duration} />}
         {capacityRows.map((row) => (
           <DetailRow key={row.label} label={row.label} value={row.value} />
         ))}

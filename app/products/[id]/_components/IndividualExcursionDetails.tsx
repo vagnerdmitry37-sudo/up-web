@@ -28,7 +28,7 @@ export const IndividualExcursionDetails = ({ product, typeLabel }: ProductTypeDe
         notIncluded={translate(product.notIncluded)}
       />
       <ProductMainSections>
-        <ProductPlan title="Itinerary" steps={product.planSteps} />
+        <ProductPlan title="Itinerary" steps={product.planSteps} departures={product.departures} />
         <ProductGallery images={product.images} productName={name} />
         <ProductTextSection title="About this excursion" html={translate(product.description)} />
       </ProductMainSections>

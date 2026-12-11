@@ -27,7 +27,7 @@ export const GroupTransferDetails = ({ product, typeLabel }: ProductTypeDetailsP
         notIncluded={translate(product.notIncluded)}
       />
       <ProductMainSections>
-        <ProductPlan title="How your transfer works" steps={product.planSteps} />
+        <ProductPlan title="How your transfer works" steps={product.planSteps} departures={product.departures} />
         <ProductTextSection title="About this transfer" html={translate(product.description)} />
       </ProductMainSections>
     </ProductDetailsLayout>
