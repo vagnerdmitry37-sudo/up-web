@@ -13,6 +13,7 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
+import { format } from "@/lib/i18n/format";
 import type { ProductImage } from "@/lib/products";
 import { galleryAspectRatio } from "./galleryAspectRatio";
 
@@ -23,9 +24,10 @@ const navigationButtonClassName = "hidden sm:inline-flex";
 type ProductGalleryProps = {
   images: ProductImage[];
   productName: string;
+  labels: { photos: string; photoOf: string };
 };
 
-export const ProductGallery = ({ images, productName }: ProductGalleryProps) => {
+export const ProductGallery = ({ images, productName, labels }: ProductGalleryProps) => {
   const [api, setApi] = useState<CarouselApi>();
   const [currentSlide, setCurrentSlide] = useState(1);
 
@@ -55,7 +57,7 @@ export const ProductGallery = ({ images, productName }: ProductGalleryProps) => 
     <Carousel
       setApi={setApi}
       opts={{ loop: hasSeveralImages }}
-      aria-label={`${productName} photos`}
+      aria-label={format(labels.photos, { name: productName })}
     >
       <CarouselContent>
         {images.map((image, index) => (
@@ -63,7 +65,11 @@ export const ProductGallery = ({ images, productName }: ProductGalleryProps) => 
             <AspectRatio ratio={galleryAspectRatio} className={slideClassName}>
               <Image
                 src={image.url}
-                alt={`${productName}, photo ${index + 1} of ${images.length}`}
+                alt={format(labels.photoOf, {
+                  name: productName,
+                  index: index + 1,
+                  total: images.length,
+                })}
                 fill
                 sizes={slideSizes}
                 unoptimized

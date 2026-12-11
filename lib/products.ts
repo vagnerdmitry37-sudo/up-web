@@ -6,19 +6,22 @@ import type {
   ProductsPageResponse,
   PublicProduct,
 } from "@/lib/api/models";
+import type { SiteLanguage } from "@/lib/i18n/languages";
 
 export type { Product, ProductDetails, ProductImage };
 
 const MAX_ROWS_PER_REQUEST = 200;
 const MAX_PRODUCTS_PER_IMAGE_REQUEST = 100;
 
-export const getProducts = async (): Promise<Product[]> => {
+export const getProducts = async (language: SiteLanguage): Promise<Product[]> => {
   const products: Product[] = [];
   let totalRecords: number;
 
   do {
     const response = await fetch(
-      apiUrl(`/api/products?first=${products.length}&rows=${MAX_ROWS_PER_REQUEST}`),
+      apiUrl(
+        `/api/products?first=${products.length}&rows=${MAX_ROWS_PER_REQUEST}&language=${language}`,
+      ),
     );
     if (!response.ok) {
       throw new Error(`Failed to fetch products: ${response.status}`);
@@ -59,9 +62,10 @@ export const getProductCoverUrls = async (
 
 export const getProduct = async (
   id: string,
+  language: SiteLanguage,
 ): Promise<ProductDetails | undefined> => {
   const response = await fetch(
-    apiUrl(`/api/products/${encodeURIComponent(id)}`),
+    apiUrl(`/api/products/${encodeURIComponent(id)}?language=${language}`),
   );
   const isMissingOrInvalidId =
     response.status === 404 || response.status === 400;

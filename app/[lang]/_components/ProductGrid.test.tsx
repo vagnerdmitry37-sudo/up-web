@@ -10,8 +10,10 @@ const product = (id: string, name: string): Product => ({
   name,
   seoDescription: "Three hours through the old town",
   shortDescription: "",
+  pricingType: "PerPerson",
   status: "Published",
   prices: [],
+  thumbnailUrl: null,
 });
 
 const productTypeLabels = new Map<ProductType, string>([["GroupExcursion", "Group excursion"]]);
@@ -22,6 +24,7 @@ describe("ProductGrid", () => {
   it("shows the cover image in a card that links to the product", () => {
     render(
       <ProductGrid
+        language="en"
         products={[product("p1", "Old Town Walk")]}
         coverUrls={new Map([["p1", "https://img.test/p1-cover.webp"]])}
         productTypeLabels={productTypeLabels}
@@ -29,7 +32,7 @@ describe("ProductGrid", () => {
     );
 
     const link = screen.getByRole("link", { name: /Old Town Walk/ });
-    expect(link.getAttribute("href")).toBe("/products/p1");
+    expect(link.getAttribute("href")).toBe("/en/products/p1");
     expect(link.querySelector("img")?.getAttribute("src")).toBe(
       "https://img.test/p1-cover.webp",
     );
@@ -38,6 +41,7 @@ describe("ProductGrid", () => {
   it("shows the readable label of the product type", () => {
     render(
       <ProductGrid
+        language="en"
         products={[product("p1", "Old Town Walk")]}
         coverUrls={new Map()}
         productTypeLabels={productTypeLabels}
@@ -50,6 +54,7 @@ describe("ProductGrid", () => {
   it("shows a placeholder instead of an image for a product without images", () => {
     render(
       <ProductGrid
+        language="en"
         products={[product("p2", "Airport transfer")]}
         coverUrls={new Map()}
         productTypeLabels={productTypeLabels}
@@ -64,6 +69,7 @@ describe("ProductGrid", () => {
   it("shows one card per product", () => {
     render(
       <ProductGrid
+        language="en"
         products={[product("p1", "Old Town Walk"), product("p2", "Airport transfer")]}
         coverUrls={new Map([["p1", "https://img.test/p1-cover.webp"]])}
         productTypeLabels={productTypeLabels}
@@ -78,7 +84,7 @@ describe("ProductGridSkeleton", () => {
   afterEach(cleanup);
 
   it("shows six placeholder cards while products load", () => {
-    render(<ProductGridSkeleton />);
+    render(<ProductGridSkeleton label="Loading products" />);
 
     const list = screen.getByRole("list", { name: "Loading products" });
     expect(list.getAttribute("aria-busy")).toBe("true");

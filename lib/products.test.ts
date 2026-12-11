@@ -14,6 +14,7 @@ const image = (entityId: string, sortOrder: number, url: string): ProductImage =
   sortOrder,
   fileName: "",
   url,
+  thumbnailUrl: url,
 });
 
 const product = (id: string): Product => ({
@@ -22,8 +23,10 @@ const product = (id: string): Product => ({
   name: `Product ${id}`,
   seoDescription: "",
   shortDescription: "",
+  pricingType: "PerPerson",
   status: "Published",
   prices: [],
+  thumbnailUrl: null,
 });
 
 const products = (count: number, offset = 0) =>
@@ -67,19 +70,20 @@ describe("getProducts", () => {
       .mockResolvedValueOnce(respondWith({ items: products(200), totalRecords: 250 }))
       .mockResolvedValueOnce(respondWith({ items: products(50, 200), totalRecords: 250 }));
 
-    const result = await getProducts();
+    const result = await getProducts("en");
 
     expect(result).toHaveLength(250);
     expect(result[249].id).toBe("p249");
     expect(requestedUrl(0).searchParams.get("first")).toBe("0");
     expect(requestedUrl(0).searchParams.get("rows")).toBe("200");
+    expect(requestedUrl(0).searchParams.get("language")).toBe("en");
     expect(requestedUrl(1).searchParams.get("first")).toBe("200");
   });
 
   it("makes a single request when everything fits on one page", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({ items: products(3), totalRecords: 3 }));
 
-    expect(await getProducts()).toHaveLength(3);
+    expect(await getProducts("en")).toHaveLength(3);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -88,20 +92,20 @@ describe("getProducts", () => {
       .mockResolvedValueOnce(respondWith({ items: products(2), totalRecords: 10 }))
       .mockResolvedValueOnce(respondWith({ items: [], totalRecords: 10 }));
 
-    expect(await getProducts()).toHaveLength(2);
+    expect(await getProducts("en")).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("returns no products for an empty catalog", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({ items: [], totalRecords: 0 }));
 
-    expect(await getProducts()).toEqual([]);
+    expect(await getProducts("en")).toEqual([]);
   });
 
   it("fails when the API cannot return products", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 503));
 
-    await expect(getProducts()).rejects.toThrow("Failed to fetch products: 503");
+    await expect(getProducts("en")).rejects.toThrow("Failed to fetch products: 503");
   });
 });
 
@@ -109,7 +113,7 @@ describe("getProduct", () => {
   it("returns the requested product", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({ product: product("p1"), planSteps: [] }));
 
-    const result = await getProduct("p1");
+    const result = await getProduct("p1", "en");
 
     expect(result?.id).toBe("p1");
     expect(result?.planSteps).toEqual([]);
@@ -119,7 +123,7 @@ describe("getProduct", () => {
   it("encodes the id so it cannot change the path", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 404));
 
-    await getProduct("p1/../p2?x=1");
+    await getProduct("p1/../p2?x=1", "en");
 
     expect(requestedUrl(0).pathname).toBe("/api/products/p1%2F..%2Fp2%3Fx%3D1");
   });
@@ -127,19 +131,19 @@ describe("getProduct", () => {
   it("returns nothing for an unknown product", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 404));
 
-    expect(await getProduct("missing")).toBeUndefined();
+    expect(await getProduct("missing", "en")).toBeUndefined();
   });
 
   it("returns nothing for a malformed id", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 400));
 
-    expect(await getProduct("not-a-uuid")).toBeUndefined();
+    expect(await getProduct("not-a-uuid", "en")).toBeUndefined();
   });
 
   it("fails on a server error instead of showing not found", async () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 500));
 
-    await expect(getProduct("p1")).rejects.toThrow("Failed to fetch product p1: 500");
+    await expect(getProduct("p1", "en")).rejects.toThrow("Failed to fetch product p1: 500");
   });
 });
 

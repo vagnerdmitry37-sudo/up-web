@@ -1,4 +1,5 @@
 import { CheckIcon, XIcon } from "lucide-react";
+import { getDictionary } from "@/lib/i18n/server";
 import { toTitledPoints } from "@/lib/rich-text";
 import { IconList } from "./IconList";
 
@@ -7,7 +8,8 @@ type ProductInclusionsProps = {
   notIncluded: string | undefined;
 };
 
-export const ProductInclusions = ({ included, notIncluded }: ProductInclusionsProps) => {
+export const ProductInclusions = async ({ included, notIncluded }: ProductInclusionsProps) => {
+  const dictionary = await getDictionary();
   const includedPoints = toTitledPoints(included);
   const notIncludedPoints = toTitledPoints(notIncluded);
   if (includedPoints.length === 0 && notIncludedPoints.length === 0) return null;
@@ -15,13 +17,13 @@ export const ProductInclusions = ({ included, notIncluded }: ProductInclusionsPr
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <IconList
-        title="What's included"
+        title={dictionary.product.included}
         icon={CheckIcon}
         iconClassName="text-primary"
         points={includedPoints}
       />
       <IconList
-        title="Not included"
+        title={dictionary.product.notIncluded}
         icon={XIcon}
         iconClassName="text-muted-foreground"
         points={notIncludedPoints}

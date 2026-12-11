@@ -15,3 +15,4 @@ export type MeetingPoint = Schema<"MeetingPointDetailsResponse">;
 export type PlanStep = Schema<"PlanStepResponse">;
 export type ReferenceData = Schema<"ReferenceDataResponse">;
 export type Vehicle = Schema<"VehicleDetailsResponse">;
+export type InterfaceLanguage = Schema<"InterfaceLanguage">;

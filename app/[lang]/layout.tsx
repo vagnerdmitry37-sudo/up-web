@@ -3,23 +3,33 @@ import { Geist } from "next/font/google";
 import { PageContainer } from "@/components/PageContainer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeProvider } from "@/components/theme-provider";
-import "./globals.css";
+import { languageAlternates, siteLanguages } from "@/lib/i18n/languages";
+import { getDictionary, getLanguage } from "@/lib/i18n/server";
+import "../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: { default: "UPWeb", template: "%s | UPWeb" },
-  description: "Browse and search our products.",
+export const generateStaticParams = () => siteLanguages.map((lang) => ({ lang }));
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const dictionary = await getDictionary();
+  return {
+    title: { default: "UPWeb", template: "%s | UPWeb" },
+    description: dictionary.site.description,
+    alternates: { languages: languageAlternates() },
+  };
 };
 
-const RootLayout = ({ children }: LayoutProps<"/">) => {
+const RootLayout = async ({ children }: LayoutProps<"/[lang]">) => {
+  const language = await getLanguage();
+
   return (
     <html
-      lang="en"
+      lang={language}
       className={`${geistSans.variable} antialiased`}
       suppressHydrationWarning
     >

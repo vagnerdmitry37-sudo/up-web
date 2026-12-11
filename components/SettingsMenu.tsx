@@ -1,16 +1,30 @@
 "use client";
 
 import { SettingsIcon } from "lucide-react";
+import { Suspense } from "react";
 import { FooterMenu } from "@/components/FooterMenu";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { ThemeSelector } from "@/components/ThemeSelector";
+import type { Dictionary } from "@/lib/i18n/dictionary";
+import type { SiteLanguage } from "@/lib/i18n/languages";
 
-export const SettingsMenu = () => (
+type SettingsMenuProps = {
+  language: SiteLanguage;
+  labels: Dictionary["settings"];
+};
+
+export const SettingsMenu = ({ language, labels }: SettingsMenuProps) => (
   <FooterMenu
     icon={SettingsIcon}
-    openLabel="Open settings"
-    closeLabel="Close settings"
+    openLabel={labels.open}
+    closeLabel={labels.close}
     align="start"
   >
-    <ThemeSelector />
+    <div className="flex flex-col gap-4">
+      <Suspense>
+        <LanguageSelector language={language} legend={labels.language} />
+      </Suspense>
+      <ThemeSelector labels={labels} />
+    </div>
   </FooterMenu>
 );

@@ -1273,6 +1273,7 @@ export interface paths {
                     sortField?: components["schemas"]["ProductSortField"];
                     sortOrder?: number;
                     globalFilter?: string;
+                    language?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1493,7 +1494,9 @@ export interface paths {
         };
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    language?: string;
+                };
                 header?: never;
                 path: {
                     id: string;

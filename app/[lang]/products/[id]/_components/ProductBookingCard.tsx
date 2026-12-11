@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/Typography";
 import { Separator } from "@/components/ui/separator";
 import type { ProductDetails } from "@/lib/api/models";
+import { format } from "@/lib/i18n/format";
+import { getDictionary, getLanguage } from "@/lib/i18n/server";
 import { productPriceMock } from "./productPriceMock";
 import { productRouteStops } from "./routeStops";
 import { productCapacityRows } from "./vehicleCapacity";
@@ -35,14 +37,16 @@ const TotalRow = ({ label, value }: SummaryRowProps) => (
   </div>
 );
 
-export const ProductBookingCard = ({
+export const ProductBookingCard = async ({
   product,
   name,
   typeLabel,
   orderLabel,
 }: ProductBookingCardProps) => {
-  const stops = productRouteStops(product);
-  const capacityRows = productCapacityRows(product);
+  const language = await getLanguage();
+  const dictionary = await getDictionary();
+  const stops = productRouteStops(product, language, dictionary);
+  const capacityRows = productCapacityRows(product, language, dictionary);
 
   return (
     <div className="flex flex-col gap-5">
@@ -62,17 +66,17 @@ export const ProductBookingCard = ({
         {stops.map((stop) => (
           <DetailRow key={stop.label} label={stop.label} value={stop.place} />
         ))}
-        {product.duration && <DetailRow label="Duration" value={product.duration} />}
+        {product.duration && <DetailRow label={dictionary.product.duration} value={product.duration} />}
         {capacityRows.map((row) => (
           <DetailRow key={row.label} label={row.label} value={row.value} />
         ))}
         <Separator className="my-1" />
         <TotalRow
-          label={`Total ${productPriceMock.unit}`}
+          label={format(dictionary.product.total, { unit: dictionary.product.pricePerVehicle })}
           value={productPriceMock.total}
         />
       </dl>
-      <p className="text-sm text-muted-foreground">{productPriceMock.note}</p>
+      <p className="text-sm text-muted-foreground">{dictionary.product.priceNote}</p>
       <Button type="button" size="lg" className="w-full">
         {orderLabel}
       </Button>

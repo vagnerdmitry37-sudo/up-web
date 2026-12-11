@@ -4,6 +4,7 @@ import { ImageOffIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { ProductType } from "@/lib/api/models";
 import type { Product } from "@/lib/products";
+import { localizedPath, type SiteLanguage } from "@/lib/i18n/languages";
 import { ItemTitle, MutedText } from "@/components/Typography";
 
 const gridClassName = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
@@ -12,12 +13,18 @@ const coverSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
 const COVERS_IN_WIDEST_FIRST_ROW = 3;
 
 type ProductGridProps = {
+  language: SiteLanguage;
   products: Product[];
   coverUrls: Map<string, string>;
   productTypeLabels: Map<ProductType, string>;
 };
 
-export const ProductGrid = ({ products, coverUrls, productTypeLabels }: ProductGridProps) => {
+export const ProductGrid = ({
+  language,
+  products,
+  coverUrls,
+  productTypeLabels,
+}: ProductGridProps) => {
   return (
     <ul className={gridClassName}>
       {products.map((product, index) => {
@@ -26,7 +33,7 @@ export const ProductGrid = ({ products, coverUrls, productTypeLabels }: ProductG
         return (
           <li key={product.id}>
             <Link
-              href={`/products/${product.id}`}
+              href={localizedPath(language, `/products/${product.id}`)}
               className="flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               <div className={coverClassName}>
@@ -62,9 +69,9 @@ export const ProductGrid = ({ products, coverUrls, productTypeLabels }: ProductG
   );
 };
 
-export const ProductGridSkeleton = () => {
+export const ProductGridSkeleton = ({ label }: { label: string }) => {
   return (
-    <ul className={gridClassName} aria-busy="true" aria-label="Loading products">
+    <ul className={gridClassName} aria-busy="true" aria-label={label}>
       {Array.from({ length: 6 }, (_, i) => (
         <li key={i} className="overflow-hidden rounded-xl border">
           <div className={`${coverClassName} animate-pulse`} />

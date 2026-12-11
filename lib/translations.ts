@@ -1,10 +1,9 @@
 import type { ProductDetails } from "@/lib/api/models";
+import type { SiteLanguage } from "@/lib/i18n/languages";
 
 export type TranslatedText = ProductDetails["name"];
 
-export const CONTENT_LANGUAGE = "en";
-
 export const translate = (
   texts: TranslatedText,
-  language: string = CONTENT_LANGUAGE,
-): string | undefined => texts[language];
+  language: SiteLanguage,
+): string | undefined => texts[language] || Object.values(texts).find(Boolean);

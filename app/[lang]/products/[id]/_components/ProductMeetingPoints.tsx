@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/item";
 import type { MeetingPoint } from "@/lib/api/models";
 import { googleMapsLinkFor, isGoogleMapsEmbedUrl } from "@/lib/google-maps";
+import { format } from "@/lib/i18n/format";
+import { getDictionary, getLanguage } from "@/lib/i18n/server";
 import { translate } from "@/lib/translations";
 import { SectionTitle } from "@/components/Typography";
 
@@ -27,10 +29,11 @@ type ProductMeetingPointsProps = {
   meetingPoints: MeetingPoint[];
 };
 
-export const ProductMeetingPoints = ({
+export const ProductMeetingPoints = async ({
   meetingPoints,
 }: ProductMeetingPointsProps) => {
   if (meetingPoints.length === 0) return null;
+  const dictionary = await getDictionary();
 
   const [firstMeetingPoint] = meetingPoints;
   const hasSingleMeetingPoint = meetingPoints.length === 1;
@@ -40,7 +43,9 @@ export const ProductMeetingPoints = ({
       <Card>
         <CardHeader className="flex items-center gap-2">
           <SectionTitle>
-            {hasSingleMeetingPoint ? "Meeting point" : "Meeting points"}
+            {hasSingleMeetingPoint
+              ? dictionary.product.meetingPoint
+              : dictionary.product.meetingPoints}
           </SectionTitle>
           {!hasSingleMeetingPoint && (
             <Badge variant="secondary" className="tabular-nums">
@@ -79,13 +84,13 @@ const MeetingPointsAccordion = ({
   </Accordion>
 );
 
-const MeetingPointHeading = ({
+const MeetingPointHeading = async ({
   meetingPoint,
 }: {
   meetingPoint: MeetingPoint;
 }) => {
   const [cover] = meetingPoint.images;
-  const name = translate(meetingPoint.name);
+  const name = translate(meetingPoint.name, await getLanguage());
 
   return (
     <span className="flex min-w-0 flex-1 items-center gap-3">
@@ -107,10 +112,11 @@ const MeetingPointHeading = ({
   );
 };
 
-const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
+const MeetingPointCard = async ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
+  const language = await getLanguage();
   const [cover] = meetingPoint.images;
-  const name = translate(meetingPoint.name);
-  const description = translate(meetingPoint.description);
+  const name = translate(meetingPoint.name, language);
+  const description = translate(meetingPoint.description, language);
 
   return (
     <div className="flex flex-col gap-4">
@@ -144,12 +150,12 @@ const MeetingPointCard = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
   );
 };
 
-const MeetingPointDetails = ({
+const MeetingPointDetails = async ({
   meetingPoint,
 }: {
   meetingPoint: MeetingPoint;
 }) => {
-  const description = translate(meetingPoint.description);
+  const description = translate(meetingPoint.description, await getLanguage());
 
   return (
     <div className="flex flex-col gap-4">
@@ -164,14 +170,15 @@ const MeetingPointDetails = ({
   );
 };
 
-const MeetingPointMap = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
+const MeetingPointMap = async ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
   if (!isGoogleMapsEmbedUrl(meetingPoint.mapUrl)) return null;
 
-  const name = translate(meetingPoint.name);
+  const dictionary = await getDictionary();
+  const name = translate(meetingPoint.name, await getLanguage());
 
   return (
     <iframe
-      title={name ? `Map: ${name}` : "Meeting point map"}
+      title={name ? format(dictionary.product.mapOf, { name }) : dictionary.product.meetingPointMap}
       src={meetingPoint.mapUrl}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
@@ -180,9 +187,10 @@ const MeetingPointMap = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
   );
 };
 
-const GoogleMapsButton = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
+const GoogleMapsButton = async ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
   const mapLink = googleMapsLinkFor(meetingPoint.mapUrl);
   if (!mapLink) return null;
+  const dictionary = await getDictionary();
 
   return (
     <Button
@@ -192,7 +200,7 @@ const GoogleMapsButton = ({ meetingPoint }: { meetingPoint: MeetingPoint }) => {
       render={<a href={mapLink} target="_blank" rel="noopener noreferrer" />}
     >
       <MapPinIcon aria-hidden="true" />
-      Open in Google Maps
+      {dictionary.product.openInGoogleMaps}
     </Button>
   );
 };

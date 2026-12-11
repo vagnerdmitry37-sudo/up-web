@@ -1,3 +1,4 @@
+import { getDictionary, getLanguage } from "@/lib/i18n/server";
 import { translate } from "@/lib/translations";
 import { ProductBookingCard } from "./ProductBookingCard";
 import { ProductDetailsLayout, type ProductTypeDetailsProps } from "./ProductDetailsLayout";
@@ -7,8 +8,10 @@ import { ProductMeetingPoints } from "./ProductMeetingPoints";
 import { ProductPlan } from "./ProductPlan";
 import { ProductTextSection } from "./ProductTextSection";
 
-export const GroupTransferDetails = ({ product, typeLabel }: ProductTypeDetailsProps) => {
-  const name = translate(product.name) ?? "";
+export const IndividualTransferDetails = async ({ product, typeLabel }: ProductTypeDetailsProps) => {
+  const language = await getLanguage();
+  const dictionary = await getDictionary();
+  const name = translate(product.name, language) ?? "";
 
   return (
     <ProductDetailsLayout
@@ -17,18 +20,18 @@ export const GroupTransferDetails = ({ product, typeLabel }: ProductTypeDetailsP
           product={product}
           name={name}
           typeLabel={typeLabel}
-          orderLabel="Book transfer"
+          orderLabel={dictionary.product.bookTransfer}
         />
       }
       aside={<ProductMeetingPoints meetingPoints={product.meetingPoints} />}
     >
       <ProductInclusions
-        included={translate(product.included)}
-        notIncluded={translate(product.notIncluded)}
+        included={translate(product.included, language)}
+        notIncluded={translate(product.notIncluded, language)}
       />
       <ProductMainSections>
-        <ProductPlan title="How your transfer works" steps={product.planSteps} departures={product.departures} />
-        <ProductTextSection title="About this transfer" html={translate(product.description)} />
+        <ProductPlan title={dictionary.product.howTransferWorks} steps={product.planSteps} departures={product.departures} />
+        <ProductTextSection title={dictionary.product.aboutTransfer} html={translate(product.description, language)} />
       </ProductMainSections>
     </ProductDetailsLayout>
   );
