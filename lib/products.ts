@@ -4,6 +4,7 @@ import type {
   ProductDetails,
   ProductImage,
   ProductsPageResponse,
+  PublicProduct,
 } from "@/lib/api/models";
 
 export type { Product, ProductDetails, ProductImage };
@@ -60,7 +61,7 @@ export const getProduct = async (
   id: string,
 ): Promise<ProductDetails | undefined> => {
   const response = await fetch(
-    apiUrl(`/api/products/by-ids?ids=${encodeURIComponent(id)}`),
+    apiUrl(`/api/products/${encodeURIComponent(id)}`),
   );
   const isMissingOrInvalidId =
     response.status === 404 || response.status === 400;
@@ -68,6 +69,6 @@ export const getProduct = async (
   if (!response.ok) {
     throw new Error(`Failed to fetch product ${id}: ${response.status}`);
   }
-  const [product]: ProductDetails[] = await response.json();
-  return product;
+  const { product, planSteps }: PublicProduct = await response.json();
+  return { ...product, planSteps };
 };

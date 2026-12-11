@@ -4,7 +4,9 @@ type Schema<Name extends keyof components["schemas"]> =
   components["schemas"][Name];
 
 export type Product = Schema<"ProductResponse">;
-export type ProductDetails = Schema<"ProductDetailsResponse">;
+export type PublicProduct = Schema<"PublicProductResponse">;
+export type ProductDetails = PublicProduct["product"] &
+  Pick<PublicProduct, "planSteps">;
 export type ProductType = Schema<"ProductType">;
 export type ProductsPageResponse = Schema<"ProductsPageResponse">;
 export type ProductImage = Schema<"ImageResponse">;

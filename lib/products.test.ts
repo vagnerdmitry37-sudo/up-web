@@ -107,21 +107,21 @@ describe("getProducts", () => {
 
 describe("getProduct", () => {
   it("returns the requested product", async () => {
-    fetchMock.mockResolvedValueOnce(respondWith([product("p1")]));
+    fetchMock.mockResolvedValueOnce(respondWith({ product: product("p1"), planSteps: [] }));
 
     const result = await getProduct("p1");
 
     expect(result?.id).toBe("p1");
-    expect(requestedUrl(0).pathname).toBe("/api/products/by-ids");
-    expect(requestedUrl(0).searchParams.get("ids")).toBe("p1");
+    expect(result?.planSteps).toEqual([]);
+    expect(requestedUrl(0).pathname).toBe("/api/products/p1");
   });
 
-  it("encodes the id so it cannot change the query", async () => {
-    fetchMock.mockResolvedValueOnce(respondWith([]));
+  it("encodes the id so it cannot change the path", async () => {
+    fetchMock.mockResolvedValueOnce(respondWith({}, 404));
 
-    await getProduct("p1&ids=p2");
+    await getProduct("p1/../p2?x=1");
 
-    expect(requestedUrl(0).searchParams.getAll("ids")).toEqual(["p1&ids=p2"]);
+    expect(requestedUrl(0).pathname).toBe("/api/products/p1%2F..%2Fp2%3Fx%3D1");
   });
 
   it("returns nothing for an unknown product", async () => {
@@ -134,12 +134,6 @@ describe("getProduct", () => {
     fetchMock.mockResolvedValueOnce(respondWith({}, 400));
 
     expect(await getProduct("not-a-uuid")).toBeUndefined();
-  });
-
-  it("returns nothing when the API finds no match", async () => {
-    fetchMock.mockResolvedValueOnce(respondWith([]));
-
-    expect(await getProduct("p1")).toBeUndefined();
   });
 
   it("fails on a server error instead of showing not found", async () => {
